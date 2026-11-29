@@ -1,11 +1,9 @@
 // @ts-nocheck
 import { jsdom, jsdomWrapper } from "./setup-dom.js";
-import sinon from "sinon";
 import { FUNCTION } from "reshow-constant";
 
 const consoleErrorWrapper = { current: null };
 const consoleWarnWrapper = { current: null };
-const sinonWrapper = { current: null };
 
 const hideConsoleError = (toThrow) => {
   if (!consoleErrorWrapper.current) {
@@ -35,15 +33,6 @@ const hideConsoleWarn = (toThrow) => {
   }
 };
 
-const getSinon = (options) => {
-  if (sinonWrapper.current) {
-    sinonWrapper.current.restore();
-    sinonWrapper.current = null;
-  }
-  sinonWrapper.current = sinon.createSandbox(options);
-  return sinonWrapper.current;
-};
-
 const cleanIt = (props) => {
   const { debug } = props || {};
   if (consoleErrorWrapper.current) {
@@ -58,10 +47,6 @@ const cleanIt = (props) => {
     jsdomWrapper.current();
     jsdomWrapper.current = null;
   }
-  if (sinonWrapper.current) {
-    sinonWrapper.current.restore();
-    sinonWrapper.current = null;
-  }
   if (debug) {
     console.log({ debug });
   }
@@ -75,4 +60,4 @@ const sleep = (cb, delay) =>
     }, delay);
   });
 
-export { cleanIt, jsdom, hideConsoleError, hideConsoleWarn, getSinon, sleep };
+export { cleanIt, jsdom, hideConsoleError, hideConsoleWarn, sleep };
