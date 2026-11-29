@@ -3,8 +3,8 @@
 import * as React from "react";
 const { Component } = React;
 import { createReducer } from "reshow-flux-base";
-import { beforeEach, describe, expect, it } from "bun:test";
-import { act, render, screen } from "reshow-unit";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
+import { act, render, screen, cleanIt } from "reshow-unit";
 import callfunc from "call-func";
 
 import useConnect from "../useConnect";
@@ -14,6 +14,8 @@ describe("Connect Hook (clean Props)", () => {
   beforeEach(() => {
     reducer = createReducer((_state, action) => action, {});
   });
+
+  afterEach(() => cleanIt());
 
   it("test clean props", async () => {
     const [store] = reducer;
