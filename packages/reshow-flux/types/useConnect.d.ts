@@ -1,4 +1,3 @@
-export default useConnect;
 export type StoreObject<StateType, ActionType> = import("reshow-flux-base").StoreObject<StateType, ActionType>;
 export type UseConnectWithStore<StateType, ActionType> = {
     store: StoreObject<StateType, ActionType>;
@@ -8,7 +7,7 @@ export type GetStateCallback<StateType> = (props: any) => StateType;
 export type UseConnectOption<StateType, ActionType> = {
     calculateState: CalculateStateCallback<StateType>;
     shouldComponentUpdate?: boolean;
-    storeLocator?: (arg0: any) => StoreObject<StateType, ActionType>;
+    storeLocator?: (props: any) => StoreObject<StateType, ActionType>;
     displayName?: string;
 };
 /**
@@ -44,7 +43,8 @@ export type UseConnectOption<StateType, ActionType> = {
  * @typedef {object} UseConnectOption
  * @property {CalculateStateCallback<StateType>} calculateState
  * @property {boolean} [shouldComponentUpdate]
- * @property {function(any):StoreObject<StateType, ActionType>} [storeLocator]
+ * @property {(props: any) => StoreObject<StateType, ActionType>} [storeLocator]
  * @property {string} [displayName]
  */
-declare function useConnect<StateType, ActionType>(inputOptions: UseConnectOption<StateType, ActionType>): GetStateCallback<StateType>;
+declare const useConnect: <StateType, ActionType>(inputOptions: UseConnectOption<StateType, ActionType>) => GetStateCallback<StateType>;
+export default useConnect;

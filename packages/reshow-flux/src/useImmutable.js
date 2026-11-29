@@ -29,7 +29,9 @@ import ImmutableStore, { StateMap } from "./ImmutableStore";
  * @returns {[StateMap, import("reshow-flux-base").DispatchFunction<StateMap, ActionObject>]}
  */
 const useImmutable = (initialState) => {
-  const lastReduce = useRef(/** @type any */ (null));
+  const lastReduce = /** @type {import("react").MutableRefObject<any>} */ (
+    useRef(null)
+  );
   if (!lastReduce.current) {
     lastReduce.current = ImmutableStore(null, initialState);
   }

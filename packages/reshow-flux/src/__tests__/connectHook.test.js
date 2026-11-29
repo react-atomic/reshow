@@ -3,7 +3,14 @@
 import * as React from "react";
 const { Component } = React;
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { act, render, hideConsoleError, cleanIt, waitFor } from "reshow-unit";
+import {
+  act,
+  render,
+  hideConsoleError,
+  hideConsoleWarn,
+  cleanIt,
+  waitFor,
+} from "reshow-unit";
 import { createReducer } from "reshow-flux-base";
 
 import useConnect from "../useConnect";
@@ -81,6 +88,7 @@ describe("Test Connect Hook with store", () => {
   beforeEach(() => {
     reducer = createReducer((_state, action) => action);
     hideConsoleError();
+    hideConsoleWarn();
   });
 
   afterEach(() => {

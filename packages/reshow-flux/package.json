@@ -1,5 +1,5 @@
 {
-  "version": "0.19.3",
+  "version": "0.19.4",
   "name": "reshow-flux",
   "repository": {
     "type": "git",
@@ -22,43 +22,46 @@
   "author": "Hill <hill@kimo.com>",
   "license": "ISC",
   "dependencies": {
-    "array.dedup": "*",
-    "array.merge": "*",
-    "call-func": "*",
-    "get-object-value": ">0.8.0",
-    "immutable": "4.0.0",
-    "memoize-one": "*",
-    "reshow-build": "*",
-    "reshow-constant": "*",
-    "reshow-flux-base": "*",
-    "reshow-hooks": "*",
-    "reshow-runtime": "*"
+    "array.dedup": "^0.3.2",
+    "array.merge": "^0.2.2",
+    "call-func": "^0.5.3",
+    "get-object-value": "^0.8.1",
+    "immutable": "5.2.1",
+    "memoize-one": "^7.0.0",
+    "reshow-build": "^1.19.2",
+    "reshow-constant": "^0.18.0",
+    "reshow-flux-base": "^1.2.2",
+    "reshow-hooks": "^0.18.4",
+    "reshow-runtime": "^0.17.15"
   },
   "devDependencies": {
-    "@babel/cli": "^8.0.6",
-    "@babel/core": "^8.0.9",
-    "react": "19.x",
-    "react-dom": "19.x",
-    "reshow-unit": "*"
+    "@babel/cli": "^8.1.4",
+    "@babel/core": "^8.1.4",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reshow-unit": "^0.19.8",
+    "typescript": "^7.0.2"
   },
   "exports": {
     "types": "./types/index.d.ts",
     "require": "./build/cjs/index.js",
     "import": "./build/es/index.mjs"
   },
+  "types": "./types/index.d.ts",
   "main": "./build/cjs/index.js",
   "module": "./build/es/index.mjs",
   "scripts": {
     "clean": "find ./build ./types -name '*.*' | xargs rm -rf",
     "build:cjs": "BABEL_ENV=cjs babel src -d build/cjs --ignore /**/__tests__ --root-mode upward",
-    "build:es": "BABEL_ENV=es babel src -d build/es --out-file-extension .mjs --root-mode upward",
-    "build:type": "npx -p typescript tsc src/*.js src/**/*.js --jsx react-jsx --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types --lib es2022,dom",
+    "build:es": "BABEL_ENV=es babel src -d build/es --ignore /**/__tests__ --out-file-extension .mjs --root-mode upward",
+    "build:type": "npx -p typescript tsc src/*.js --jsx react-jsx --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types --lib es2022,dom",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
     "test:report": "STRICT_MODE=1 bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f) --reporter=junit --reporter-outfile=./test_output/test.xml",
-    "test": "STRICT_MODE=1 bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f)",
+    "test": "npm run build && STRICT_MODE=1 bun test --bail",
     "prepublishOnly": "npm run test"
   },
-  "types": "./types/index.d.ts",
   "files": [
     "types",
     "build",

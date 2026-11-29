@@ -1,4 +1,4 @@
-export default useImmutable;
+import { StateMap } from "./ImmutableStore";
 export type ActionObject = import("reshow-flux-base").ActionObject;
 export type InitStateType<StateType> = import("reshow-flux-base").InitStateType<StateType>;
 /**
@@ -23,5 +23,5 @@ export type InitStateType<StateType> = import("reshow-flux-base").InitStateType<
  * @param {InitStateType<StateType>} [initialState]
  * @returns {[StateMap, import("reshow-flux-base").DispatchFunction<StateMap, ActionObject>]}
  */
-declare function useImmutable<StateType = StateMap>(initialState?: InitStateType<StateType>): [StateMap, import("reshow-flux-base").DispatchFunction<StateMap, ActionObject>];
-import { StateMap } from "./ImmutableStore";
+declare const useImmutable: <StateType = StateMap>(initialState?: InitStateType<StateType>) => [StateMap, import("reshow-flux-base").DispatchFunction<StateMap, ActionObject>];
+export default useImmutable;

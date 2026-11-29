@@ -1,4 +1,3 @@
-export default useReduceStore;
 /**
  * useReducer alternative for External store.
  * https://reactjs.org/docs/hooks-reference.html#usereducer
@@ -16,4 +15,5 @@ export default useReduceStore;
  * @param {import('reshow-flux-base').ReducerType<StateType, ActionType>} reducer
  * @param {import('reshow-flux-base').InitStateType<StateType>} [initialState]
  */
-declare function useReduceStore<StateType, ActionType>(reducer: import("reshow-flux-base").ReducerType<StateType, ActionType>, initialState?: import("reshow-flux-base").InitStateType<StateType>): any;
+declare const useReduceStore: <StateType, ActionType>(reducer: import('reshow-flux-base').ReducerType<StateType, ActionType>, initialState?: import('reshow-flux-base').InitStateType<StateType>) => any;
+export default useReduceStore;

@@ -1,9 +1,10 @@
-export default getStore;
 export type StoreObject<StateType, ActionType> = import("reshow-flux-base").StoreObject<StateType, ActionType>;
 /**
- * @returns {object}
+ * @param {{props: object, options: any}} input
+ * @returns {any}
  */
-declare function getStore({ props, options }: {
-    props: any;
+declare const getStore: ({ props, options }: {
+    props: object;
     options: any;
-}): object;
+}) => any;
+export default getStore;

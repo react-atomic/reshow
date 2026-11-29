@@ -1,14 +1,16 @@
-export default useStore;
-export type Emitter = object;
-export type FluxHandler<StateType, ActionType> = import("reshow-flux-base/types/createReducer").FluxHandler<StateType, ActionType>;
+export type Emitter = {
+    current?: any;
+};
+export type FluxHandler<StateType, ActionType> = import("reshow-flux-base").FluxHandler<StateType, ActionType>;
 export type StoreObject<StateType, ActionType> = import("reshow-flux-base").StoreObject<StateType, ActionType>;
 /**
  * @typedef {object} Emitter
+ * @property {any} [current]
  */
 /**
  * @template StateType
  * @template ActionType
- * @typedef {import("reshow-flux-base/types/createReducer").FluxHandler<StateType, ActionType>} FluxHandler
+ * @typedef {import("reshow-flux-base").FluxHandler<StateType, ActionType>} FluxHandler
  */
 /**
  * @template StateType
@@ -30,7 +32,8 @@ export type StoreObject<StateType, ActionType> = import("reshow-flux-base").Stor
  * @template StateType
  * @template ActionType
  * @param {StoreObject<StateType, ActionType>} store
- * @param {function(Emitter):any} [heeding]
+ * @param {(emit: Emitter) => any} [heeding]
  * @returns {StateType}
  */
-declare function useStore<StateType, ActionType>(store: StoreObject<StateType, ActionType>, heeding?: (arg0: Emitter) => any): StateType;
+declare const useStore: <StateType, ActionType>(store: StoreObject<StateType, ActionType>, heeding?: (emit: Emitter) => any) => StateType;
+export default useStore;

@@ -1,13 +1,12 @@
-/**
- * @template [StateType=StateMap]
- * @template [ActionType=MaybeMapType]
- *
- * @param {ReducerTypeWithMap<StateType, ActionType>?} [reducer]
- * @param {import("reshow-flux-base").InitStateType<StateType>} [initState]
- *
- * @returns {[ImmutableStoreObject<StateType, ActionType>, dispatch]}
- */
-export default function ImmutableStore<StateType = StateMap, ActionType = MaybeMapType>(reducer?: ReducerTypeWithMap<StateType, ActionType> | null, initState?: import("reshow-flux-base").InitStateType<StateType>): [ImmutableStoreObject<StateType, ActionType>, import("reshow-flux-base/types/createReducer").DispatchFunction<StateType, ActionType>];
+import { Map, Set, fromJS, is as equal } from "immutable";
+export type MapKeyType = number | string;
+export type StoreObject<StateType, ActionType> = import("reshow-flux-base").StoreObject<StateType, ActionType>;
+export type ActionObject = import("reshow-flux-base").ActionObject;
+export type MaybeMapObject = {
+    [key: MapKeyType]: any;
+};
+export type MaybeMapType = string | undefined | null | StateMap | MaybeMapObject;
+export type ImmutableAction = ActionObject | MaybeMapType;
 /**
  * @typedef {number|string} MapKeyType
  */
@@ -33,37 +32,38 @@ export default function ImmutableStore<StateType = StateMap, ActionType = MaybeM
 /**
  * @interface
  */
-export class StateMap {
-    /** @type {function(MapKeyType[]):any}*/
-    getIn: (arg0: MapKeyType[]) => any;
-    /** @type {function(MapKeyType):any}*/
-    get: (arg0: MapKeyType) => any;
-    /** @type {function(MapKeyType, any):any}*/
-    set: (arg0: MapKeyType, arg1: any) => any;
-    /** @type {function():any}*/
-    toJS: () => any;
-    /** @type {function():any}*/
-    clear: () => any;
+export declare class StateMap {
+    /**
+     * @param {MapKeyType[]} keys
+     * @returns {any}
+     */
+    getIn(keys: MapKeyType[]): any;
+    /**
+     * @param {MapKeyType} key
+     * @returns {any}
+     */
+    get(key: MapKeyType): any;
+    /**
+     * @param {MapKeyType} key
+     * @param {any} value
+     * @returns {any}
+     */
+    set(key: MapKeyType, value: any): any;
+    /**
+     * @returns {any}
+     */
+    toJS(): any;
+    /**
+     * @returns {any}
+     */
+    clear(): any;
 }
-export type MapKeyType = number | string;
-export type StoreObject<StateType, ActionType> = import("reshow-flux-base").StoreObject<StateType, ActionType>;
-export type ActionObject = import("reshow-flux-base").ActionObject;
-/**
- * Hack for defined this inside MaybeMapType will make null and undefined disapper
- */
-export type MaybeMapObject = {
-    [key: MapKeyType]: any;
-};
-export type MaybeMapType = string | undefined | null | StateMap | MaybeMapObject;
-export type ImmutableAction = ActionObject | MaybeMapType;
 export type StoreObjectWithMap = {
-    getMap: (arg0: MapKeyType) => any;
+    getMap: (key: MapKeyType) => any;
 };
 export type ImmutableStoreObject<StateType = StateMap, ActionType = MaybeMapType> = StoreObject<StateType, ActionType> & StoreObjectWithMap;
 export type ReducerTypeWithMap<StateType = StateMap, ActionType = MaybeMapType> = (state: StateType, action: ActionType) => StateType;
 export type forEachCb = (Value: any, Key: any) => any;
-import { is as equal } from "immutable";
-import { fromJS } from "immutable";
 /**
  * Why not just use immutable mergeMap?
  * Because after merge can not use === to compare
@@ -74,7 +74,15 @@ import { fromJS } from "immutable";
  * @param {MaybeMapType} maybeMap
  * @returns {StateType}
  */
-export function mergeMap<StateType extends StateMap>(state: StateType, maybeMap: MaybeMapType): StateType;
-import { Map } from "immutable";
-import { Set } from "immutable";
-export { equal, fromJS, Map, Set };
+declare const mergeMap: <StateType extends StateMap>(state: StateType, maybeMap: MaybeMapType) => StateType;
+/**
+ * @template [StateType=StateMap]
+ * @template [ActionType=MaybeMapType]
+ *
+ * @param {ReducerTypeWithMap<StateType, ActionType>?} [reducer]
+ * @param {import("reshow-flux-base").InitStateType<StateType>} [initState]
+ *
+ * @returns {[ImmutableStoreObject<StateType, ActionType>, import("reshow-flux-base").DispatchFunction<StateType, ActionType>]}
+ */
+export default function ImmutableStore<StateType = StateMap, ActionType = MaybeMapType>(reducer?: ReducerTypeWithMap<StateType, ActionType> | null, initState?: import("reshow-flux-base").InitStateType<StateType>): [ImmutableStoreObject<StateType, ActionType>, import("reshow-flux-base").DispatchFunction<StateType, ActionType>];
+export { equal, fromJS, mergeMap, Map, Set };

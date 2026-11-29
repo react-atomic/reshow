@@ -6,6 +6,16 @@ import { T_TRUE, T_FALSE } from "reshow-constant";
 
 import getStore from "./getStore";
 
+/**
+ * @template StateType
+ * @param {{
+ *   calOptions: any,
+ *   shouldComponentUpdate: any,
+ *   calculateState: CalculateStateCallback<StateType>,
+ *   prev: any,
+ *   props: any
+ * }} input
+ */
 const handleShouldComponentUpdate = ({
   calOptions,
   shouldComponentUpdate,
@@ -67,7 +77,7 @@ const handleShouldComponentUpdate = ({
  * @typedef {object} UseConnectOption
  * @property {CalculateStateCallback<StateType>} calculateState
  * @property {boolean} [shouldComponentUpdate]
- * @property {function(any):StoreObject<StateType, ActionType>} [storeLocator]
+ * @property {(props: any) => StoreObject<StateType, ActionType>} [storeLocator]
  * @property {string} [displayName]
  */
 

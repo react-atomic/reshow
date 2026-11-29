@@ -39,21 +39,35 @@ import { STRING } from "reshow-constant";
  * @interface
  */
 export class StateMap {
-  /** @type {function(MapKeyType[]):any}*/
-  getIn;
-  /** @type {function(MapKeyType):any}*/
-  get;
-  /** @type {function(MapKeyType, any):any}*/
-  set;
-  /** @type {function():any}*/
-  toJS;
-  /** @type {function():any}*/
-  clear;
+  /**
+   * @param {MapKeyType[]} keys
+   * @returns {any}
+   */
+  getIn(keys) {}
+  /**
+   * @param {MapKeyType} key
+   * @returns {any}
+   */
+  get(key) {}
+  /**
+   * @param {MapKeyType} key
+   * @param {any} value
+   * @returns {any}
+   */
+  set(key, value) {}
+  /**
+   * @returns {any}
+   */
+  toJS() {}
+  /**
+   * @returns {any}
+   */
+  clear() {}
 }
 
 /**
  * @typedef {object} StoreObjectWithMap
- * @property {function(MapKeyType):any} getMap
+ * @property {(key: MapKeyType) => any} getMap
  */
 
 /**
@@ -124,9 +138,7 @@ const mergeMap = (state, maybeMap) => {
 };
 
 /**
- * @template {StateMap} StateType
- * @template {MaybeMapType} ActionType
- * @type ReducerTypeWithMap<StateType, ActionType>
+ * @type {(state: StateMap, action: MaybeMapType) => StateMap}
  */
 const defaultReducer = (state, action) => mergeMap(state, action);
 
@@ -137,7 +149,7 @@ const defaultReducer = (state, action) => mergeMap(state, action);
  * @param {ReducerTypeWithMap<StateType, ActionType>?} [reducer]
  * @param {import("reshow-flux-base").InitStateType<StateType>} [initState]
  *
- * @returns {[ImmutableStoreObject<StateType, ActionType>, dispatch]}
+ * @returns {[ImmutableStoreObject<StateType, ActionType>, import("reshow-flux-base").DispatchFunction<StateType, ActionType>]}
  */
 export default function ImmutableStore(reducer, initState) {
   const nextReducer = /**@type ReducerTypeWithMap<StateType, ActionType>*/ (

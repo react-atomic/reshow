@@ -4,12 +4,13 @@ import { useSyncExternalStore, useRef } from "react";
 
 /**
  * @typedef {object} Emitter
+ * @property {any} [current]
  */
 
 /**
  * @template StateType
  * @template ActionType
- * @typedef {import("reshow-flux-base/types/createReducer").FluxHandler<StateType, ActionType>} FluxHandler
+ * @typedef {import("reshow-flux-base").FluxHandler<StateType, ActionType>} FluxHandler
  */
 
 /**
@@ -33,19 +34,17 @@ import { useSyncExternalStore, useRef } from "react";
  * @template StateType
  * @template ActionType
  * @param {StoreObject<StateType, ActionType>} store
- * @param {function(Emitter):any} [heeding]
+ * @param {(emit: Emitter) => any} [heeding]
  * @returns {StateType}
  */
 const useStore = (store, heeding) => {
-  /**
-   * @type any
-   */
-  const lastProps = useRef();
+  const lastProps = /** @type {import("react").MutableRefObject<any>} */ (
+    useRef(null)
+  );
   lastProps.current = { store, heeding };
-  /**
-   * @type any
-   */
-  const lastEmit = useRef();
+  const lastEmit = /** @type {import("react").MutableRefObject<any>} */ (
+    useRef(null)
+  );
   if (!lastEmit.current) {
     lastEmit.current = {
       /**
@@ -56,7 +55,7 @@ const useStore = (store, heeding) => {
       state: heeding ? heeding({}) : store.getState(),
     };
   }
-  const subscribe = (/** @type function*/ notify) => {
+  const subscribe = (/** @type {(state: any) => void} */ notify) => {
     const { store, heeding } = lastProps.current;
     const myHeeding =
       heeding ||

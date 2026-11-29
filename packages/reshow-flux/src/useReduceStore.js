@@ -21,10 +21,9 @@ import { createReducer } from "reshow-flux-base";
  * @param {import('reshow-flux-base').InitStateType<StateType>} [initialState]
  */
 const useReduceStore = (reducer, initialState) => {
-  /**
-   * @type any
-   */
-  const lastReducer = useRef();
+  const lastReducer = /** @type {import("react").MutableRefObject<any>} */ (
+    useRef(null)
+  );
   if (!lastReducer.current) {
     lastReducer.current = createReducer(reducer, initialState);
   }
