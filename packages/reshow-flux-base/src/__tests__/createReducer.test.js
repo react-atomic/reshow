@@ -5,7 +5,7 @@
 
 import { beforeEach, describe, it } from "bun:test";
 import { expect } from "chai";
-import * as sinon from "sinon";
+import { mock } from "bun:test";
 import { createReducer, getMitt } from "../createReducer";
 
 describe("Test createReducer", () => {
@@ -86,11 +86,11 @@ describe("Test createReducer", () => {
 
   it("Emit with custom event", async () => {
     const [store, dispatch] = reducer;
-    const callback = sinon.spy(() => null);
+    const callback = mock(() => null);
     store.addListener(callback);
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.called).to.be.true;
+    expect(callback.mock.calls.length > 0).to.be.true;
   });
 
   it("Test lazy initState with number", () => {
@@ -121,14 +121,14 @@ describe("Test createReducer", () => {
 
   it("Test reset event", async () => {
     const [store, dispatch] = reducer;
-    const callback = sinon.spy(() => null);
+    const callback = mock(() => null);
     store.addListener(callback);
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.callCount).to.equal(1);
+    expect(callback.mock.calls.length).to.equal(1);
     store.reset();
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.callCount).to.equal(1);
+    expect(callback.mock.calls.length).to.equal(1);
   });
 });

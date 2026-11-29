@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "name": "reshow-flux-base",
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@babel/cli": "^8.1.4",
     "@babel/core": "^8.1.4",
-    "reshow-unit-dom": "^0.19.6"
+    "reshow-unit-dom": "^0.19.7"
   },
   "exports": {
     "types": "./types/index.d.ts",

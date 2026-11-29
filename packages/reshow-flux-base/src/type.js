@@ -1,7 +1,7 @@
 // @ts-check
 
 /**
- * @typedef {Object<string, any>} Payload
+ * @typedef {Record<string, any>} Payload
  */
 
 /**
@@ -55,7 +55,7 @@
 
 /**
  * @template StateType
- * @typedef {StateType|function():StateType} InitStateType
+ * @typedef {StateType|(()=>StateType)} InitStateType
  */
 
 /**
@@ -106,8 +106,8 @@
  * @template ActionType
  *
  * @typedef {object} StoreObject
- * @property {function():StateType} reset
- * @property {function():StateType} getState
+ * @property {() => StateType} reset
+ * @property {() => StateType} getState
  * @property {Emiter<StateType, ActionType>["add"]} addListener
  * @property {Emiter<StateType, ActionType>["remove"]} removeListener
  */

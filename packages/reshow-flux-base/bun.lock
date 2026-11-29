@@ -7,7 +7,7 @@
       "devDependencies": {
         "@babel/cli": "^8.1.4",
         "@babel/core": "^8.1.4",
-        "reshow-unit-dom": "^0.19.6",
+        "reshow-unit-dom": "^0.19.7",
       },
     },
   },
@@ -316,7 +316,7 @@
 
     "reshow-constant": ["reshow-constant@0.18.0", "", {}, "sha512-PfP3L0abOw353Ma0eBHjcBr7Tku4pDFQOrBIwUW7+Re/SwJ15NaNX0BLhHjXWrHJFzmmc7aCDGM3XRDbfhDXlA=="],
 
-    "reshow-unit-dom": ["reshow-unit-dom@0.19.6", "", { "dependencies": { "@happy-dom/global-registrator": "^21.0.4", "@types/node": "^26.6.11", "happy-dom": "^21.0.4", "prettier": "3.10.1", "prettier-eslint": "17.1.3", "prettier-eslint-cli": "9.2.1", "reshow-constant": "^0.18.0" } }, "sha512-xPG8yfYJ3QrABJ2AKtI/2v4ukzmNvgK7q6ahm/EFZKL3XtHCTPsGLozTg0L/5CWxj7FC9jkLo+voMNKQ0ZpDxQ=="],
+    "reshow-unit-dom": ["reshow-unit-dom@0.19.7", "", { "dependencies": { "@happy-dom/global-registrator": "^21.0.4", "@types/node": "^26.6.11", "happy-dom": "^21.0.4", "prettier": "3.10.1", "prettier-eslint": "17.1.3", "prettier-eslint-cli": "9.2.1", "reshow-constant": "^0.18.0" } }, "sha512-HljVe36RNc9uH4xaJ5gVIr8nE6nGCAYoG5mqpEKvSAAEQ2OnhQzB+umXO2S3ZZlG9HDQUvzejfgGrGg34Ggh0w=="],
 
     "semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
