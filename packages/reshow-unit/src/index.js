@@ -7,7 +7,6 @@ import {
   cleanIt as domCleanIt,
   hideConsoleError,
   hideConsoleWarn,
-  getSinon,
   sleep,
 } from "reshow-unit-dom";
 import { doc } from "win-doc";
@@ -26,7 +25,9 @@ import userEvent from "@testing-library/user-event";
 import build from "reshow-build";
 import { StrictMode, act as rtlAct } from "react";
 
-const envStrictMode = /** @type string*/ (process.env.STRICT_MODE);
+const envStrictMode = /** @type {string} */ (
+  /** @type {any} */ (globalThis).process?.env?.STRICT_MODE
+);
 const STRICT_MODE =
   -1 !== "|true|false|null|0|".indexOf(envStrictMode)
     ? JSON.parse(envStrictMode)
@@ -207,7 +208,6 @@ export {
   simulateEvent,
   sleep,
   getRoleHtml,
-  getSinon,
   cleanIt,
   jsdom,
   hideConsoleError,

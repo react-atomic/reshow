@@ -151,7 +151,6 @@ import { sleep } from "reshow-unit-dom";
  * @returns {string}
  */
 export function getRoleHtml(role: string): string;
-import { getSinon } from "reshow-unit-dom";
 /**
  * @param {{withoutJsdom?: boolean, debug?: any}} [props]
  */
@@ -164,4 +163,4 @@ import { hideConsoleError } from "reshow-unit-dom";
 import { hideConsoleWarn } from "reshow-unit-dom";
 import * as React from "react";
 import { queries } from "@testing-library/react";
-export { waitFor, waitForElementToBeRemoved, sleep, getSinon, jsdom, hideConsoleError, hideConsoleWarn };
+export { waitFor, waitForElementToBeRemoved, sleep, jsdom, hideConsoleError, hideConsoleWarn };
