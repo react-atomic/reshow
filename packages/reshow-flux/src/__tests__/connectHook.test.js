@@ -2,8 +2,7 @@
 
 import * as React from "react";
 const { Component } = React;
-import { afterEach, beforeEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { act, render, hideConsoleError, cleanIt, waitFor } from "reshow-unit";
 import { createReducer } from "reshow-flux-base";
 
@@ -28,15 +27,15 @@ describe("Test Connect Hook", () => {
     };
 
     const wrap = render(<Foo />);
-    expect(wrap.html()).to.equal(`<div></div>`);
+    expect(wrap.html()).toBe(`<div></div>`);
     const a = { foo: "111" };
     await act(() => dispatch(a), 5);
     await waitFor(() => {
-      expect(wrap.html()).to.equal('<div class="111"></div>');
+      expect(wrap.html()).toBe('<div class="111"></div>');
     });
     await act(() => dispatch({ foo: "222" }));
     await waitFor(() => {
-      expect(wrap.html()).to.equal('<div class="222"></div>');
+      expect(wrap.html()).toBe('<div class="222"></div>');
     });
   });
 
@@ -72,7 +71,7 @@ describe("Test Connect Hook", () => {
     await act();
     const wrap = render(<VDom />);
     const html = wrap.html();
-    expect(html).to.equal('<div class="bar"></div>');
+    expect(html).toBe('<div class="bar"></div>');
     wrap.unmount();
   });
 });
@@ -101,6 +100,6 @@ describe("Test Connect Hook with store", () => {
 
     expect(() => {
       render(<Foo />);
-    }).to.throw();
+    }).toThrow();
   });
 });

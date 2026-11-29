@@ -1,5 +1,4 @@
-import { describe, it, mock } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it, mock } from "bun:test";
 
 import initWorker, { unregisterServiceWorker } from "../index";
 
@@ -10,14 +9,14 @@ describe("Test reshowWorker", () => {
     const win = { Worker, navigator: {} };
     const cb = mock();
     initWorker({ win, cb });
-    expect(cb.mock.calls.length).to.equal(1);
+    expect(cb.mock.calls.length).toBe(1);
   });
 
   it("test import is call", () => {
     const win = { Worker };
     const cb = mock();
     initWorker({ win, cb });
-    expect(cb.mock.calls.length > 0).to.be.true;
+    expect(cb.mock.calls.length > 0).toBe(true);
   });
 
   it("test unregister sw", () => {
@@ -37,6 +36,6 @@ describe("Test reshowWorker", () => {
       },
     };
     initWorker({ win, cb: unregisterServiceWorker });
-    expect(fakeCb.mock.calls.length > 0).to.be.true;
+    expect(fakeCb.mock.calls.length > 0).toBe(true);
   });
 });

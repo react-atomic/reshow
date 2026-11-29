@@ -1,8 +1,7 @@
 // @ts-check
 
 import * as React from "react";
-import { beforeEach, describe, it, mock } from "bun:test";
-import { expect } from "chai";
+import { beforeEach, describe, expect, it, mock } from "bun:test";
 import { act, render, waitFor } from "reshow-unit";
 import { createReducer } from "reshow-flux-base";
 
@@ -22,7 +21,7 @@ describe("useStore Test", () => {
       return <div>{state}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>foo</div>");
+    expect(wrap.html()).toBe("<div>foo</div>");
   });
 
   it("test apply dispatch", async () => {
@@ -38,10 +37,10 @@ describe("useStore Test", () => {
       return <div>{state}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div></div>");
+    expect(wrap.html()).toBe("<div></div>");
     await act(() => dispatch(), 5);
     await waitFor(() => {
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(wrap.html()).toBe("<div>bar</div>");
     });
   });
 
@@ -60,22 +59,22 @@ describe("useStore Test", () => {
       const state = useStore(store, heeding);
       return <div>{state}</div>;
     };
-    expect(heeding.mock.calls.length).to.equal(0);
+    expect(heeding.mock.calls.length).toBe(0);
     const wrap = render(<Comp />);
-    expect(heeding.mock.calls.length >= 1).to.be.true;
-    expect(wrap.html()).to.equal("<div>foo</div>");
+    expect(heeding.mock.calls.length >= 1).toBe(true);
+    expect(wrap.html()).toBe("<div>foo</div>");
     await act(() => dispatch("on"), 5);
     await waitFor(async () => {
       await act(() => {
-        expect(heeding.mock.calls.length >= 2).to.be.true;
-        expect(wrap.html()).to.equal("<div>bar</div>");
+        expect(heeding.mock.calls.length >= 2).toBe(true);
+        expect(wrap.html()).toBe("<div>bar</div>");
       });
     });
     await act(() => dispatch("off"), 5);
     await waitFor(async () => {
       await act(() => {
-        expect(heeding.mock.calls.length >= 3).to.be.true;
-        expect(wrap.html()).to.equal("<div>bar</div>");
+        expect(heeding.mock.calls.length >= 3).toBe(true);
+        expect(wrap.html()).toBe("<div>bar</div>");
       });
     });
   });
@@ -94,7 +93,7 @@ describe("useStore Test without heeding", () => {
       return <div>{state.foo}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
   });
 
   it("test apply dispatch", async () => {
@@ -104,9 +103,9 @@ describe("useStore Test without heeding", () => {
       return <div>{state.bar}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div></div>");
+    expect(wrap.html()).toBe("<div></div>");
     await act(() => dispatch({ bar: "aaa" }), 5);
-    expect(wrap.html()).to.equal("<div>aaa</div>");
+    expect(wrap.html()).toBe("<div>aaa</div>");
   });
 
   it("test ImmutableStore", async () => {
@@ -116,8 +115,8 @@ describe("useStore Test without heeding", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div></div>");
+    expect(wrap.html()).toBe("<div></div>");
     await act(() => dispatch({ foo: "bar" }), 5);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
   });
 });

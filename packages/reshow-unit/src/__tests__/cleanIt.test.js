@@ -1,6 +1,5 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
-import { expect } from "chai";
 import { render, screen, cleanIt, jsdom } from "../index";
 
 describe("Test cleanIt", () => {
@@ -14,7 +13,7 @@ describe("Test cleanIt", () => {
   it("basic test", () => {
     const DIV = () => <div role="dom">foo</div>;
     render(<DIV />);
-    expect(screen().getByRole("dom").innerHTML).to.equal("foo");
+    expect(screen().getByRole("dom").innerHTML).toBe("foo");
   });
 
   it("test attach", () => {
@@ -22,12 +21,12 @@ describe("Test cleanIt", () => {
     document.body.appendChild(el);
     const SPAN = () => <span />;
     render(<SPAN />, { container: el });
-    expect(document.body.innerHTML).to.equal("<div><span></span></div>");
+    expect(document.body.innerHTML).toBe("<div><span></span></div>");
     document.foo = "bar";
     cleanIt({ withoutJsdom: true });
-    expect(document.body.innerHTML).to.equal("");
-    expect(document.foo).to.equal("bar");
+    expect(document.body.innerHTML).toBe("");
+    expect(document.foo).toBe("bar");
     cleanIt();
-    expect(document.foo).to.be.undefined;
+    expect(document.foo).toBeUndefined();
   });
 });

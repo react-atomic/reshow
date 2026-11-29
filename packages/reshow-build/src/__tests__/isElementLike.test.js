@@ -1,29 +1,28 @@
 // @ts-check
 
 import * as React from "react";
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 
 import build, { isElementLike } from "../index";
 
 describe("isElementLike", () => {
   it("accepts a real React element", () => {
-    expect(isElementLike(<div />)).to.equal(true);
+    expect(isElementLike(<div />)).toBe(true);
   });
 
   it("rejects null and undefined", () => {
-    expect(isElementLike(null)).to.equal(false);
-    expect(isElementLike(undefined)).to.equal(false);
+    expect(isElementLike(null)).toBe(false);
+    expect(isElementLike(undefined)).toBe(false);
   });
 
   it("rejects strings, numbers, and functions", () => {
-    expect(isElementLike("div")).to.equal(false);
-    expect(isElementLike(42)).to.equal(false);
-    expect(isElementLike(() => null)).to.equal(false);
+    expect(isElementLike("div")).toBe(false);
+    expect(isElementLike(42)).toBe(false);
+    expect(isElementLike(() => null)).toBe(false);
   });
 
   it("rejects plain objects without $$typeof", () => {
-    expect(isElementLike({ type: "div", props: {} })).to.equal(false);
+    expect(isElementLike({ type: "div", props: {} })).toBe(false);
   });
 
   // Regression: React 19 + RSC ship elements across the server/client
@@ -39,7 +38,7 @@ describe("isElementLike", () => {
       props: { className: "text-sm" },
       key: null,
     };
-    expect(isElementLike(rscLikeElement)).to.equal(true);
+    expect(isElementLike(rscLikeElement)).toBe(true);
   });
 
   // Regression: Next.js App Router ships server children to client components
@@ -53,7 +52,7 @@ describe("isElementLike", () => {
       _payload: { _status: -1, _result: null },
       _init: () => null,
     };
-    expect(isElementLike(bareLazy)).to.equal(true);
+    expect(isElementLike(bareLazy)).toBe(true);
   });
 });
 
@@ -67,12 +66,12 @@ describe("build with element-like input (RSC regression)", () => {
     };
     const result = /**@type any*/ (build(rscLikeElement)());
     // Bug behavior would set result.type to the original element object.
-    expect(typeof result.type).to.not.equal("object");
+    expect(typeof result.type).not.toBe("object");
   });
 
   it("returns a real React element unchanged when no props/child given", () => {
     const el = <div className="x" />;
-    expect(build(el)()).to.equal(el);
+    expect(build(el)()).toBe(el);
   });
 
   it("returns a bare React.lazy ref unchanged when no props/child given", () => {
@@ -84,6 +83,6 @@ describe("build with element-like input (RSC regression)", () => {
       _payload: { _status: -1, _result: null },
       _init: () => null,
     };
-    expect(build(bareLazy)()).to.equal(bareLazy);
+    expect(build(bareLazy)()).toBe(bareLazy);
   });
 });

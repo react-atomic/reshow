@@ -1,6 +1,5 @@
-import { describe, it, afterEach } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 
-import { expect } from "chai";
 import { cleanIt } from "reshow-unit";
 
 import pageStore, { pageDispatch } from "../pageStore";
@@ -15,7 +14,7 @@ describe("Test pageStore", () => {
     let callCount = 0;
     const callback = (state) => {
       callCount += 1;
-      expect(callCount).to.equal(1);
+      expect(callCount).toBe(1);
       done();
       return state;
     };

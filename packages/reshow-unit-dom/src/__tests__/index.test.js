@@ -1,5 +1,4 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
-import { expect } from "chai";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { cleanIt, jsdom, hideConsoleError } from "../index";
 
 describe("Test reshow-unit-dom", () => {
@@ -13,7 +12,7 @@ describe("Test reshow-unit-dom", () => {
   it("basic test", () => {
     /*your test code*/
     cleanIt();
-    expect(document.body.innerHTML).to.equal("");
+    expect(document.body.innerHTML).toBe("");
   });
 });
 
@@ -24,7 +23,7 @@ describe("Test hideConsoleError", () => {
 
   it("test throw", () => {
     hideConsoleError(true);
-    expect(() => console.error("foo")).to.throw("foo");
+    expect(() => console.error("foo")).toThrow("foo");
   });
 
   it("test spy", () => {
@@ -33,7 +32,7 @@ describe("Test hideConsoleError", () => {
       called = true;
     });
     console.error("foo");
-    expect(called).to.be.true;
+    expect(called).toBe(true);
   });
 });
 

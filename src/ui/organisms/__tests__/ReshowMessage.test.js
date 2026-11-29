@@ -1,6 +1,5 @@
-import { describe, it, afterEach } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 
-import { expect } from "chai";
 import { act, render, getRoleHtml, cleanIt, waitFor } from "reshow-unit";
 
 import {  PopupPool } from "organism-react-popup";
@@ -16,7 +15,7 @@ describe("Test ReshowMessage", () => {
   it("simple test", async () => {
     const wrap = render(<ReshowMessage />);
     await act(() => {}, 100);
-    expect(wrap.html()).to.have.string("div");
+    expect(wrap.html()).toContain("div");
   });
 
   it("test dialog", async () => {
@@ -32,7 +31,7 @@ describe("Test ReshowMessage", () => {
       dispatch("dialog/start", { dialog: "how are u" });
     }, 5);
     await waitFor(() => {
-      expect(getRoleHtml("udom")).to.have.string("dialog");
+      expect(getRoleHtml("udom")).toContain("dialog");
     });
     wrap.unmount();
   });

@@ -1,6 +1,5 @@
-import { afterEach, describe, it } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 import { useEffect, useRef } from "react";
-import { expect } from "chai";
 import { render, cleanIt } from "reshow-unit";
 
 import useEnable from "../useEnable";
@@ -24,7 +23,7 @@ describe("test useEnable", () => {
       return null;
     };
     render(<Comp />);
-    expect(foo1).to.equal(0);
-    expect(foo2).to.equal(1);
+    expect(foo1).toBe(0);
+    expect(foo2).toBe(1);
   });
 });

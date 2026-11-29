@@ -1,5 +1,4 @@
-import { describe, it, mock } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it, mock } from "bun:test";
 import { render, sleep } from "reshow-unit";
 
 import useDebounce from "../useDebounce";
@@ -16,14 +15,14 @@ describe("test useDebounce", () => {
     };
     render(<Comp />);
     await sleep(() => {
-      expect(spy.mock.calls.length > 0).to.be.true;
-      expect(spy.mock.calls.length).lessThanOrEqual(2);
+      expect(spy.mock.calls.length > 0).toBe(true);
+      expect(spy.mock.calls.length).toBeLessThanOrEqual(2);
     }, 10);
   });
 
   it("test this", async () => {
     const spy = mock(function () {
-      expect(this).to.deep.equal({ foo: "bar" });
+      expect(this).toEqual({ foo: "bar" });
     });
     const Comp = () => {
       const run = useDebounce(spy, 0, { foo: "bar" });
@@ -34,14 +33,14 @@ describe("test useDebounce", () => {
     };
     render(<Comp />);
     await sleep(() => {
-      expect(spy.mock.calls.length > 0).to.be.true;
+      expect(spy.mock.calls.length > 0).toBe(true);
     }, 10);
   });
 
   it("test pass parameter", async () => {
     const spy = mock((p1, p2) => {
-      expect(p1).to.equal("foo1");
-      expect(p2).to.equal("foo2");
+      expect(p1).toBe("foo1");
+      expect(p2).toBe("foo2");
     });
     const Comp = () => {
       const run = useDebounce(spy, 0);
@@ -52,7 +51,7 @@ describe("test useDebounce", () => {
     };
     render(<Comp />);
     await sleep(() => {
-      expect(spy.mock.calls.length > 0).to.be.true;
+      expect(spy.mock.calls.length > 0).toBe(true);
     }, 10);
   });
 });

@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import { PureComponent } from "react";
-import { expect } from "chai";
 import { act, render, cleanIt, jsdom, waitFor } from "reshow-unit";
 
 import getUrlReducer from "../../../stores/urlStore";
@@ -48,13 +47,13 @@ describe("Test Url Return", () => {
       () => urlDispatch({ type: "url", url: "http://localhost/aaa" }),
       5,
     );
-    expect(uFake.el.props[":pathname"]).to.deep.equal(["", "aaa"]);
+    expect(uFake.el.props[":pathname"]).toEqual(["", "aaa"]);
   });
 
   it("test get query", async () => {
     render(<FakeComponent urlKey="foo" />);
     await act(() => urlDispatch({ type: "query", params: { foo: "bar" } }), 5);
-    await waitFor(() => expect(uFake.el.props["foo"]).to.equal("bar"));
+    await waitFor(() => expect(uFake.el.props["foo"]).toBe("bar"));
   });
 
   it("test trigger by history", async () => {
@@ -64,7 +63,7 @@ describe("Test Url Return", () => {
     window.history.pushState(null, "title", "http://localhost/ccc");
     window.history.back();
     waitFor(() => {
-      expect(uFake.el.props[":pathname"]).to.deep.equal(["", "bbb"]);
+      expect(uFake.el.props[":pathname"]).toEqual(["", "bbb"]);
     });
   });
 });

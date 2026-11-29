@@ -1,7 +1,6 @@
 // @ts-check
-import { describe, it, jest, mock } from "bun:test";
+import { describe, expect, it, jest, mock } from "bun:test";
 import * as React from "react";
-import { expect } from "chai";
 import useLongPress from "../useLongPress";
 import { render, waitFor, act } from "reshow-unit";
 
@@ -23,7 +22,7 @@ describe("test useLongPress", () => {
       jest.useRealTimers();
     }
     await waitFor(() => {
-      expect(thisCallback.mock.calls.length > 0).to.be.true;
+      expect(thisCallback.mock.calls.length > 0).toBe(true);
     });
   });
 
@@ -37,7 +36,7 @@ describe("test useLongPress", () => {
     };
     render(<Dom />);
     await act(() => {
-      expect(thisCallback.mock.calls.length > 0).to.be.false;
+      expect(thisCallback.mock.calls.length > 0).toBe(false);
     });
   });
 });

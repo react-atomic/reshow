@@ -1,7 +1,6 @@
 // @ts-check
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render, act, waitFor } from "reshow-unit";
 
 import * as React from "react";
@@ -27,7 +26,7 @@ describe("test useRefUpdate", () => {
     const wrap = render(<Parent />);
     await act();
     await waitFor(() => {
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(wrap.html()).toBe("<div>bar</div>");
     });
   });
 });

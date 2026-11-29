@@ -1,6 +1,5 @@
-import { describe, it, mock } from "bun:test";
+import { describe, expect, it, mock } from "bun:test";
 import { useState } from "react";
-import { expect } from "chai";
 import { act, render } from "reshow-unit";
 import MemoReturn from "../MemoReturn";
 import build from "reshow-build";
@@ -9,7 +8,7 @@ describe("Test MemoReturn", () => {
   it("basic test", () => {
     const Comp = (props) => <MemoReturn>{() => "div"}</MemoReturn>;
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div></div>");
+    expect(wrap.html()).toBe("<div></div>");
   });
 
   it("render times test (function)", async () => {
@@ -27,17 +26,17 @@ describe("Test MemoReturn", () => {
     let count2;
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
-    expect(count1 === count2).to.be.true;
+    expect(count1 === count2).toBe(true);
     await act(() => gSet({ foo: "bar" }));
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
-    expect(count1 > count2, "1").to.be.true;
+    expect(count1 > count2, "1").toBe(true);
     await act(() => gSet({ props: {} }));
-    expect(count2 < spy2.mock.calls.length, "2").to.be.true;
+    expect(count2 < spy2.mock.calls.length, "2").toBe(true);
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
     await act(() => gSet((prev) => ({ ...prev, foo: "bar", props: {} })));
-    expect(count2 < spy2.mock.calls.length, "3").to.be.true;
+    expect(count2 < spy2.mock.calls.length, "3").toBe(true);
   });
 
   it("render times test (children)", async () => {
@@ -59,16 +58,16 @@ describe("Test MemoReturn", () => {
     let count2;
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
-    expect(count1 === count2).to.be.true;
+    expect(count1 === count2).toBe(true);
     await act(() => gSet({ foo: "bar" }));
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
-    expect(count1 > count2, "1").to.be.true;
+    expect(count1 > count2, "1").toBe(true);
     await act(() => gSet({ props: {} }));
-    expect(count2 < spy2.mock.calls.length, "2").to.be.true;
+    expect(count2 < spy2.mock.calls.length, "2").toBe(true);
     count1 = spy1.mock.calls.length;
     count2 = spy2.mock.calls.length;
     await act(() => gSet((prev) => ({ ...prev, foo: "bar", props: {} })));
-    expect(count2 < spy2.mock.calls.length, "3").to.be.true;
+    expect(count2 < spy2.mock.calls.length, "3").toBe(true);
   });
 });

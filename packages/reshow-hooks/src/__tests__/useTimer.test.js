@@ -1,7 +1,6 @@
 // @ts-check
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import * as React from "react";
 const { useState, useEffect } = React;
 
@@ -20,9 +19,9 @@ describe("test useTimer", () => {
     };
     const wrap = render(<Comp />);
     await act(() => {
-      expect(wrap.html()).to.equal("<div>0</div>");
+      expect(wrap.html()).toBe("<div>0</div>");
     });
     await act(100);
-    expect(wrap.html()).to.equal("<div>1</div>");
+    expect(wrap.html()).toBe("<div>1</div>");
   });
 });

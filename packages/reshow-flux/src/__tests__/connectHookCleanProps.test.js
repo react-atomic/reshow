@@ -3,8 +3,7 @@
 import * as React from "react";
 const { Component } = React;
 import { createReducer } from "reshow-flux-base";
-import { beforeEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { beforeEach, describe, expect, it } from "bun:test";
 import { act, render, screen } from "reshow-unit";
 import callfunc from "call-func";
 
@@ -56,13 +55,13 @@ describe("Connect Hook (clean Props)", () => {
     await act(() => {
       setState.current({ p: { foo: "a", bar: "b" } });
     }, 5);
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(screen().getByRole("udom").outerHTML).toBe(
       '<div role="udom" foo="a" bar="b"></div>',
     );
     await act(() => {
       setState.current({ p: { bar: "c" } });
     }, 5);
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(screen().getByRole("udom").outerHTML).toBe(
       '<div role="udom" bar="c"></div>',
     );
   });

@@ -1,5 +1,4 @@
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { PureComponent } from "react";
 
 import Return from "../Return";
@@ -25,7 +24,7 @@ describe("Test Return clean props", () => {
     }
     render(<Dom />);
     waitFor(() => {
-      expect(uFake.props).to.equal({ "data-foo": "bar" });
+      expect(uFake.props).toBe({ "data-foo": "bar" });
     });
   });
 });

@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import React, { PureComponent } from "react";
-import { expect } from "chai";
 import { act, render, cleanIt } from "reshow-unit";
 
 import { globalStore } from "../../../stores/globalStore";
@@ -50,13 +49,13 @@ describe("Test Storage Return", () => {
     const wrap = render(<FakeComponent storage={localStorageStore} />);
     const uString = "test123";
     await act(() => dispatch("local", { data: uString }), 5);
-    expect(uFake.el.props.data).to.equal(uString);
+    expect(uFake.el.props.data).toBe(uString);
   });
 
   it("test get session storage", async () => {
     const wrap = render(<FakeComponent storage={sessionStorageStore} />);
     const uString = "test456";
     await act(() => dispatch("session", { data: uString }), 5);
-    expect(uFake.el.props.data).to.equal(uString);
+    expect(uFake.el.props.data).toBe(uString);
   });
 });

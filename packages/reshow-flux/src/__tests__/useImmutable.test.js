@@ -2,8 +2,7 @@
 
 import * as React from "react";
 
-import { afterEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { afterEach, describe, expect, it } from "bun:test";
 import { act, render, waitFor, cleanIt } from "reshow-unit";
 
 import useImmutable from "../useImmutable";
@@ -18,7 +17,7 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
   });
 
   it("test basic set", async () => {
@@ -29,9 +28,9 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
     await act(() => gSet({ foo: "bar1" }), 5);
-    expect(wrap.html()).to.equal("<div>bar1</div>");
+    expect(wrap.html()).toBe("<div>bar1</div>");
   });
 
   it("test set empty", async () => {
@@ -42,9 +41,9 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
     await act(() => gSet(), 5);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
   });
 
   [Map(), {}].forEach((v) => {
@@ -58,10 +57,10 @@ describe("useImmutable Test", () => {
         return <div>{state.get("foo")}</div>;
       };
       const wrap = render(<Comp />);
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(wrap.html()).toBe("<div>bar</div>");
       await act(() => gSet(v), 5);
-      expect(gState.toJS()).to.deep.equal({ foo: "bar" });
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(gState.toJS()).toEqual({ foo: "bar" });
+      expect(wrap.html()).toBe("<div>bar</div>");
     });
   });
 
@@ -75,10 +74,10 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(wrap.html()).toBe("<div>bar</div>");
     await act(() => gSet(""), 5);
-    expect(gState.toJS()).to.deep.equal({ foo: "bar", type: "" });
-    expect(wrap.html()).to.equal("<div>bar</div>");
+    expect(gState.toJS()).toEqual({ foo: "bar", type: "" });
+    expect(wrap.html()).toBe("<div>bar</div>");
   });
 
   /**
@@ -95,11 +94,11 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
-    expect(gState.get("type")).to.be.undefined;
+    expect(wrap.html()).toBe("<div>bar</div>");
+    expect(gState.get("type")).toBeUndefined();
     await act(() => gSet("foo"), 5);
-    expect(wrap.html()).to.equal("<div>bar</div>");
-    await waitFor(() => expect(gState.get("type")).to.equal("foo"));
+    expect(wrap.html()).toBe("<div>bar</div>");
+    await waitFor(() => expect(gState.get("type")).toBe("foo"));
   });
 
   /**
@@ -116,11 +115,11 @@ describe("useImmutable Test", () => {
       return <div>{state.get("foo")}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal("<div>bar</div>");
-    expect(gState.get("type")).to.be.undefined;
+    expect(wrap.html()).toBe("<div>bar</div>");
+    expect(gState.get("type")).toBeUndefined();
     await act(() => gSet(() => "foo"), 5);
-    expect(wrap.html()).to.equal("<div>bar</div>");
-    expect(gState.toJS()).to.deep.equal({ type: "foo", foo: "bar" });
+    expect(wrap.html()).toBe("<div>bar</div>");
+    expect(gState.toJS()).toEqual({ type: "foo", foo: "bar" });
   });
 
   [
@@ -143,9 +142,9 @@ describe("useImmutable Test", () => {
         return <div>{state.get("foo")}</div>;
       };
       const wrap = render(<Comp />);
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(wrap.html()).toBe("<div>bar</div>");
       await act(() => gSet(v.set), 5);
-      expect(wrap.html()).to.equal("<div>barbar</div>");
+      expect(wrap.html()).toBe("<div>barbar</div>");
     });
   });
 });

@@ -1,10 +1,9 @@
 // @ts-check
 
-import { afterEach, describe, it, mock } from "bun:test";
+import { afterEach, describe, expect, it, mock } from "bun:test";
 import * as React from "react";
 const { PureComponent, useState } = React;
 import { ImmutableStore, mergeMap, fromJS } from "reshow-flux";
-import { expect } from "chai";
 import {
   act,
   waitFor,
@@ -84,13 +83,13 @@ describe("Test Return", () => {
       () => dispatch({ data: { foo: "bar", I13N: { aaa: "bbb" } } }),
       5,
     );
-    expect(uFake.el.props.data).to.deep.equal({
+    expect(uFake.el.props.data).toEqual({
       foo: "bar",
       I13N: { aaa: "bbb" },
     });
-    expect(uFake.el.props.I13N).to.deep.equal({ aaa: "bbb" });
+    expect(uFake.el.props.I13N).toEqual({ aaa: "bbb" });
     await act(() => uFake.setNew("pathStates", { foo: ["data", "foo"] }));
-    expect(uFake.el.props.foo).to.equal("bar");
+    expect(uFake.el.props.foo).toBe("bar");
   });
 
   it("test Immutable path state", async () => {
@@ -109,18 +108,18 @@ describe("Test Return", () => {
     }, 5);
     const secondData = uFake.el.props.data;
     const secondI13N = uFake.el.props.I13N;
-    expect(firstData === secondData).to.be.true;
-    expect(firstI13N === secondI13N).to.be.true;
-    expect(firstData.toJS()).to.deep.equal({ foo: "bar", I13N: { a: "b" } });
-    expect(firstI13N.toJS()).to.deep.equal({ a: "b" });
+    expect(firstData === secondData).toBe(true);
+    expect(firstI13N === secondI13N).toBe(true);
+    expect(firstData.toJS()).toEqual({ foo: "bar", I13N: { a: "b" } });
+    expect(firstI13N.toJS()).toEqual({ a: "b" });
   });
 
   it("test path state should clean", async () => {
     render(<FakeComponent immutable />);
-    expect(uFake.el.props.data).to.undefined;
+    expect(uFake.el.props.data).toBeUndefined();
     await act(() => dispatch({ data: "" }), 3);
-    expect(uFake.el.props.I13N).to.undefined;
-    expect(uFake.el.props.data).to.equal("");
+    expect(uFake.el.props.I13N).toBeUndefined();
+    expect(uFake.el.props.data).toBe("");
   });
 
   it("test child with function", async () => {
@@ -135,7 +134,7 @@ describe("Test Return", () => {
     await act(() => {
       dispatch({ data: "foo" });
     }, 10);
-    expect(getRoleHtml("dom")).to.equal(`<div role="dom">foo</div>`);
+    expect(getRoleHtml("dom")).toBe(`<div role="dom">foo</div>`);
   });
 
   it("test backfill props", () => {
@@ -152,7 +151,7 @@ describe("Test Return", () => {
       />,
     );
     const uFakeEl = uFake.el;
-    expect(uFakeEl.props).to.deep.equal({ foo: "foo1", bar: "bar" });
+    expect(uFakeEl.props).toEqual({ foo: "foo1", bar: "bar" });
   });
 
   it("test non backfill", () => {
@@ -168,7 +167,7 @@ describe("Test Return", () => {
       />,
     );
     const uFakeEl = uFake.el;
-    expect(uFakeEl.props).to.deep.equal({ foo: "foo", bar: "bar" });
+    expect(uFakeEl.props).toEqual({ foo: "foo", bar: "bar" });
   });
 
   it("test Return render times", async () => {
@@ -190,22 +189,22 @@ describe("Test Return", () => {
     const wrap = render(<Comp />);
     let count;
     count = spy.mock.calls.length;
-    expect(count > 1, "1").to.be.true;
+    expect(count > 1, "1").toBe(true);
     await act(() => dispatch({ foo: "bar" }));
-    await waitFor(() => expect(count < spy.mock.calls.length, "2").to.be.true);
+    await waitFor(() => expect(count < spy.mock.calls.length, "2").toBe(true));
     count = spy.mock.calls.length;
     await act(() => dispatch({ bar: "bar" }));
-    expect(count === spy.mock.calls.length, "3").to.be.true;
+    expect(count === spy.mock.calls.length, "3").toBe(true);
     count = spy.mock.calls.length;
     await act(() =>
       gSet((/**@type any*/ prev) => ({ ...prev, bar: { bar: "b" } })),
     );
-    expect(count < spy.mock.calls.length, "4").to.be.true;
+    expect(count < spy.mock.calls.length, "4").toBe(true);
     count = spy.mock.calls.length;
     await act(() =>
       gSet((/**@type any*/ prev) => ({ ...prev, foo: { bar: "b" } })),
     );
-    expect(count === spy.mock.calls.length, "5").to.be.true;
-    expect(wrap.html()).to.equal(`<div data-state="bar" data-props="b"></div>`);
+    expect(count === spy.mock.calls.length, "5").toBe(true);
+    expect(wrap.html()).toBe(`<div data-state="bar" data-props="b"></div>`);
   });
 });

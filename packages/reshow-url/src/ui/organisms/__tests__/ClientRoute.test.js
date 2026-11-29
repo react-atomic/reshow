@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import React from "react";
-import { expect } from "chai";
 import { render, cleanIt, jsdom, act } from "reshow-unit";
 import { pageStore } from "reshow";
 
@@ -24,7 +23,7 @@ describe("Test ClientRoute", () => {
     const vDom = <ClientRoute themePath="foo" themes={{ foo: "div" }} />;
     const wrap = render(vDom);
     const actual = wrap.html();
-    expect(actual).to.have.string("div");
+    expect(actual).toContain("div");
   });
 
   it("test should reset default theme to store", () => {
@@ -37,6 +36,6 @@ describe("Test ClientRoute", () => {
     const wrap = render(vDom);
     const actual = wrap.html();
     act();
-    expect(actual).to.have.string("span");
+    expect(actual).toContain("span");
   });
 });

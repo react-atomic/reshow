@@ -1,9 +1,8 @@
 // @ts-check
 
-import { afterEach, describe, it, mock } from "bun:test";
+import { afterEach, describe, expect, it, mock } from "bun:test";
 import * as React from "react";
 const { useState } = React;
-import { expect } from "chai";
 import { render, act, waitFor, cleanIt } from "reshow-unit";
 
 import usePrevious from "../usePrevious";
@@ -19,7 +18,7 @@ describe("test usePrevious", () => {
 
     const FOO = (/** @type {any}*/ props) => {
       const prev = usePrevious(props.v);
-      expect(prev).to.equal(expectedPrev[i++]);
+      expect(prev).toBe(expectedPrev[i++]);
       if (prev !== props.v) {
         myspy(prev, props.v);
       }
@@ -38,7 +37,7 @@ describe("test usePrevious", () => {
       gSet("bar");
     });
     await waitFor(() => {
-      expect(myspy.mock.calls).to.deep.equal([
+      expect(myspy.mock.calls).toEqual([
         [undefined, "foo"],
         ["foo", "bar"],
       ]);
@@ -65,7 +64,7 @@ describe("test usePrevious", () => {
     await act(() => gSet("bar"));
     await act(() => gSet("foo1"));
     await waitFor(() => {
-      expect(myspy.mock.calls).to.deep.equal([
+      expect(myspy.mock.calls).toEqual([
         [undefined, "foo"],
         [undefined, "foo"],
         ["foo", "bar"],
@@ -96,7 +95,7 @@ describe("test usePrevious", () => {
     await act(() => gSet("bar"));
     await act(() => gSet("foo1"));
     await waitFor(() => {
-      expect(myspy.mock.calls).to.deep.equal([
+      expect(myspy.mock.calls).toEqual([
         [undefined, "foo"],
         ["foo", "foo"],
         ["foo", "bar"],
@@ -125,11 +124,11 @@ describe("test usePrevious", () => {
     };
 
     render(<Comp />);
-    expect(spy.mock.calls.length <= 2).to.be.true;
+    expect(spy.mock.calls.length <= 2).toBe(true);
     await act(() => {
       gSet("bar");
     });
-    expect(spy.mock.calls.length <= 3).to.be.true;
+    expect(spy.mock.calls.length <= 3).toBe(true);
   });
 
   it("test call times with init", async () => {
@@ -148,6 +147,6 @@ describe("test usePrevious", () => {
     };
 
     render(<Comp />);
-    expect(spy.mock.calls.length === 0).to.be.true;
+    expect(spy.mock.calls.length === 0).toBe(true);
   });
 });

@@ -1,6 +1,5 @@
 import { useRef, PureComponent, forwardRef, useImperativeHandle } from "react";
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 
 import { mergeRef } from "../mergeRef";
@@ -22,8 +21,8 @@ describe("Test merge ref", () => {
       return <div ref={(el) => mergeRef(el, [lastEl, props.refCb])} />;
     };
     const wrap = render(<CompRoot />, { instance: true });
-    expect(wrap.instance().el().nodeName).to.equal("DIV");
-    expect(childRef.current.nodeName).to.equal("DIV");
+    expect(wrap.instance().el().nodeName).toBe("DIV");
+    expect(childRef.current.nodeName).toBe("DIV");
   });
 
   it("test callback", () => {
@@ -43,7 +42,7 @@ describe("Test merge ref", () => {
       );
     };
     const wrap = render(<CompRoot />, { instance: true });
-    expect(wrap.instance().el.nodeName).to.equal("SPAN");
-    expect(childRef.nodeName).to.equal("SPAN");
+    expect(wrap.instance().el.nodeName).toBe("SPAN");
+    expect(childRef.nodeName).toBe("SPAN");
   });
 });

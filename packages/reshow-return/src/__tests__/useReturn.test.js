@@ -1,8 +1,7 @@
 // @ts-check
 
-import { describe, it } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import * as React from "react";
-import { expect } from "chai";
 import { render } from "reshow-unit";
 import { Map, fromJS } from "reshow-flux";
 import { createReducer } from "reshow-flux-base";
@@ -19,7 +18,7 @@ describe("Test useReturn", () => {
       return state.foo;
     };
     const wrap = render(<Dom />);
-    expect(wrap.html()).to.equal("bar");
+    expect(wrap.html()).toBe("bar");
   });
 
   it("test default immutable", () => {
@@ -29,7 +28,7 @@ describe("Test useReturn", () => {
     );
     const Dom = () => {
       const state = useReturn(["m"], store);
-      expect(Map.isMap(state.m)).to.be.true;
+      expect(Map.isMap(state.m)).toBe(true);
       return null;
     };
     render(<Dom />);
@@ -42,7 +41,7 @@ describe("Test useReturn", () => {
     );
     const Dom = () => {
       const state = useReturn(["m"], store, { immutable: false });
-      expect(Map.isMap(state.m)).to.be.false;
+      expect(Map.isMap(state.m)).toBe(false);
       return null;
     };
     render(<Dom />);

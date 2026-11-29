@@ -2,8 +2,7 @@
 import * as React from "react";
 const { Children } = React;
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 
 import build from "../index";
@@ -12,7 +11,7 @@ describe("Test build array", () => {
   it("test build aray without props", () => {
     const arr = [<div />, <div />];
     const wrap = render(build(arr)());
-    expect(wrap.html()).to.equal("<div></div><div></div>");
+    expect(wrap.html()).toBe("<div></div><div></div>");
   });
 
   it("test with multi children", () => {
@@ -27,14 +26,14 @@ describe("Test build array", () => {
       </FakeDom>
     );
     const wrap = render(vDom);
-    expect(wrap.html()).to.equal(
+    expect(wrap.html()).toBe(
       '<div><div title="foo">1</div><div title="foo">2</div></div>',
     );
   });
 
   it("test with multi function", () => {
     const FakeDom = ({ children }) => {
-      expect(Children.count(children)).to.equal(2);
+      expect(Children.count(children)).toBe(2);
       return (
         <div>
           {build(children)({
@@ -53,14 +52,14 @@ describe("Test build array", () => {
       </FakeDom>
     );
     const wrap = render(vDom);
-    expect(wrap.html()).to.equal(
+    expect(wrap.html()).toBe(
       '<div><div>foo</div><div foo="[object Object]" bar="[object Object]"></div><div foo="[object Object]" bar="[object Object]"></div><div>bar</div></div>',
     );
   });
 
   it("test with multi Component instance", () => {
     const FakeDom = ({ children }) => {
-      expect(Children.count(children)).to.equal(2);
+      expect(Children.count(children)).toBe(2);
       return (
         <div>
           {build(children)({
@@ -81,7 +80,7 @@ describe("Test build array", () => {
       </FakeDom>
     );
     const wrap = render(vDom);
-    expect(wrap.html()).to.equal(
+    expect(wrap.html()).toBe(
       '<div><div>foo</div><div foo="[object Object]" bar="[object Object]"></div><div foo="[object Object]" bar="[object Object]"></div><div>bar</div></div>',
     );
   });
@@ -102,7 +101,7 @@ describe("Test build array", () => {
       </FakeDom>
     );
     const wrap = render(vDom);
-    expect(wrap.html()).to.equal(
+    expect(wrap.html()).toBe(
       '<div><i data-foo="bar"></i><span data-foo="bar"></span><span data-foo="bar"></span></div>',
     );
     const vDom2 = (
@@ -111,11 +110,11 @@ describe("Test build array", () => {
       </FakeDom>
     );
     const wrap2 = render(vDom2);
-    expect(wrap2.html()).to.equal(
+    expect(wrap2.html()).toBe(
       '<div><i data-foo="bar"></i><span data-foo="bar"></span></div>',
     );
     const vDom3 = <FakeDom />;
     const wrap3 = render(vDom3);
-    expect(wrap3.html()).to.equal('<div><i data-foo="bar"></i></div>');
+    expect(wrap3.html()).toBe('<div><i data-foo="bar"></i></div>');
   });
 });

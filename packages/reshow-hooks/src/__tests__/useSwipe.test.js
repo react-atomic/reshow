@@ -1,7 +1,6 @@
 // @ts-check
-import { describe, it } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import * as React from "react";
-import { expect } from "chai";
 
 import { useSwipe } from "../useSwipe";
 import { render, waitFor } from "reshow-unit";
@@ -28,7 +27,7 @@ describe("test useSwipe", () => {
     };
     render(<Dom />);
     await waitFor(() => {
-      expect(actual).to.equal("up");
+      expect(actual).toBe("up");
     });
   });
 
@@ -49,7 +48,7 @@ describe("test useSwipe", () => {
     };
     render(<Dom />);
     await waitFor(() => {
-      expect(actual).to.equal("right");
+      expect(actual).toBe("right");
     });
   });
 
@@ -70,7 +69,7 @@ describe("test useSwipe", () => {
     };
     render(<Dom />);
     await waitFor(() => {
-      expect(actual).to.equal("down");
+      expect(actual).toBe("down");
     });
   });
 
@@ -91,7 +90,7 @@ describe("test useSwipe", () => {
     };
     render(<Dom />);
     await waitFor(() => {
-      expect(actual).to.equal("left");
+      expect(actual).toBe("left");
     });
   });
 });

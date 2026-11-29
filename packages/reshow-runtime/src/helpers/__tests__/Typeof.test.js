@@ -1,5 +1,4 @@
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 
 import typeIs from "../getTypeOf";
 import helperTypeof from "../typeof";
@@ -10,29 +9,29 @@ describe("Test typeof", () => {
   const symbol1 = Symbol();
 
   it("test typeIs", () => {
-    expect(typeIs(symbol1)).to.equal("symbol");
-    expect(typeIs({})).to.equal("object");
-    expect(typeIs(() => {})).to.equal("function");
-    expect(typeIs(new FOO())).to.equal("foo");
-    expect(typeIs(undefined)).to.equal("undefined");
-    expect(typeIs(null)).to.equal("null");
+    expect(typeIs(symbol1)).toBe("symbol");
+    expect(typeIs({})).toBe("object");
+    expect(typeIs(() => {})).toBe("function");
+    expect(typeIs(new FOO())).toBe("foo");
+    expect(typeIs(undefined)).toBe("undefined");
+    expect(typeIs(null)).toBe("null");
   });
 
   it("test helper typeof", () => {
-    expect(helperTypeof(symbol1)).to.equal("symbol");
-    expect(helperTypeof({})).to.equal("object");
-    expect(helperTypeof(new FOO())).to.equal("object");
-    expect(helperTypeof(new t())).to.equal("object");
-    expect(helperTypeof(1)).to.equal("number");
-    expect(helperTypeof("1")).to.equal("string");
-    expect(helperTypeof(true)).to.equal("boolean");
-    expect(helperTypeof(() => {})).to.equal("function");
-    expect(helperTypeof(undefined)).to.equal("undefined");
-    expect(helperTypeof(null)).to.equal("object");
+    expect(helperTypeof(symbol1)).toBe("symbol");
+    expect(helperTypeof({})).toBe("object");
+    expect(helperTypeof(new FOO())).toBe("object");
+    expect(helperTypeof(new t())).toBe("object");
+    expect(helperTypeof(1)).toBe("number");
+    expect(helperTypeof("1")).toBe("string");
+    expect(helperTypeof(true)).toBe("boolean");
+    expect(helperTypeof(() => {})).toBe("function");
+    expect(helperTypeof(undefined)).toBe("undefined");
+    expect(helperTypeof(null)).toBe("object");
   });
 
   it("test typeof array", () => {
-    expect(helperTypeof([])).to.equal("object");
-    expect(typeIs([])).to.equal("array");
+    expect(helperTypeof([])).toBe("object");
+    expect(typeIs([])).toBe("array");
   });
 });

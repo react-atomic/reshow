@@ -1,6 +1,5 @@
 // @ts-check
-import { describe, it, mock } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it, mock } from "bun:test";
 import { render, act, waitFor } from "reshow-unit";
 
 import * as React from "react";
@@ -24,8 +23,8 @@ describe("test useRefInitCallback", () => {
     render(<Comp />);
     await act();
     await waitFor(() => {
-      expect(myspy.mock.calls.length).to.be.equal(2);
-      expect(effectSpy.mock.calls.length).to.be.equal(1);
+      expect(myspy.mock.calls.length).toBe(2);
+      expect(effectSpy.mock.calls.length).toBe(1);
     });
   });
 });

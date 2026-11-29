@@ -1,11 +1,10 @@
-import { describe, it, afterEach } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 
 import React from "react";
 import Reshow from "../Reshow";
 import { globalStore } from "../../../stores/globalStore";
 import dispatch from "../../../dispatch";
 
-import { expect } from "chai";
 import { waitFor, render, cleanIt } from "reshow-unit";
 
 describe("Test Reshow Component", () => {
@@ -20,7 +19,7 @@ describe("Test Reshow Component", () => {
       <Reshow themes={{ hello: <div>Hello World!</div> }} themePath="hello" />,
     );
     await waitFor(() =>
-      expect(wrapper.html()).to.equal("<div>Hello World!</div>"),
+      expect(wrapper.html()).toBe("<div>Hello World!</div>"),
     );
   });
 });

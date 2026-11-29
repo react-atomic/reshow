@@ -1,5 +1,4 @@
-import { afterEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { afterEach, describe, expect, it } from "bun:test";
 import { render, cleanIt } from "reshow-unit";
 
 import useMounted from "../useMounted";
@@ -15,8 +14,8 @@ describe("test useMounted", () => {
       return null;
     };
     const wrap = render(<Foo />);
-    expect(hackGlobal()).to.be.true;
+    expect(hackGlobal()).toBe(true);
     wrap.unmount();
-    expect(hackGlobal()).to.be.false;
+    expect(hackGlobal()).toBe(false);
   });
 });

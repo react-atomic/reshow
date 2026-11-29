@@ -1,6 +1,5 @@
-import { describe, it, beforeAll, afterAll } from "bun:test";
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 
-import { expect } from "chai";
 import { jsdom } from "reshow-unit";
 import { doc } from "win-doc";
 
@@ -23,7 +22,7 @@ describe("Test handle CanonicalUrl", () => {
     document.body.innerHTML =
       '<link rel="canonical" href="http://localhost" />';
     const url = getDocCanonicalUrl();
-    expect(url).to.equal("http://localhost/");
+    expect(url).toBe("http://localhost/");
   });
 
   it("updateCanonicalUrl Simple test.", () => {

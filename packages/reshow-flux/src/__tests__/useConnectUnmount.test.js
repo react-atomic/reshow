@@ -2,8 +2,7 @@
 import * as React from "react";
 const { PureComponent } = React;
 
-import { afterEach, beforeEach, describe, it, mock } from "bun:test";
-import { expect } from "chai";
+import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { render, act } from "reshow-unit";
 import { createReducer } from "reshow-flux-base";
 
@@ -63,9 +62,9 @@ describe("useConnect Unmount Test", () => {
     originalRemoveListener = store.removeListener;
     store.removeListener = mock(originalRemoveListener);
     console.log("before unmount", store.removeListener.mock.calls.length);
-    expect(store.removeListener.mock.calls.length).to.equal(0);
+    expect(store.removeListener.mock.calls.length).toBe(0);
     await act(() => oFake.set("show", false));
-    expect(store.removeListener.mock.calls.length).to.equal(1);
+    expect(store.removeListener.mock.calls.length).toBe(1);
     console.log("after unmount", store.removeListener.mock.calls.length);
     dispatch({});
   });

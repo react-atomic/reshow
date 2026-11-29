@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import { useState } from "react";
-import { expect } from "chai";
 import { render, screen, act, jsdom, cleanIt } from "../index";
 
 describe("Test Act", () => {
@@ -15,14 +14,14 @@ describe("Test Act", () => {
       return <div role="dom">{state}</div>;
     };
     render(<Foo />);
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom"></div>`,
     );
     setTimeout(() => console.log(1), 1);
     setTimeout(() => console.log(2), 5);
     setTimeout(() => console.log(3), 9);
     await act(() => change("foo"), 10, true);
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });
@@ -37,7 +36,7 @@ describe("Test Act", () => {
     await act(async () => {
       change("foo");
     }, { ms: 0 });
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });
@@ -54,7 +53,7 @@ describe("Test Act", () => {
       await new Promise((r) => setTimeout(r, 50));
       change("foo");
     });
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });
@@ -71,7 +70,7 @@ describe("Test Act", () => {
       await new Promise((r) => setTimeout(r, 50));
       change("foo");
     }, 10);
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });
@@ -86,7 +85,7 @@ describe("Test Act", () => {
     render(<Foo />);
     setTimeout(() => change("foo"), 5);
     await act(() => {}, 10);
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });
@@ -104,7 +103,7 @@ describe("Test Act", () => {
     };
     render(<Foo />);
     await act(() => change("foo"), { ms: 0, debug: false });
-    expect(screen().getByRole("dom").outerHTML).to.equal(
+    expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );
   });

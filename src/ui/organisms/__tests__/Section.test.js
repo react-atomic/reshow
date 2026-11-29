@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import React, { PureComponent } from "react";
-import { expect } from "chai";
 import { fromJS } from "reshow-flux";
 import { act, render, waitFor, cleanIt } from "reshow-unit";
 
@@ -60,15 +59,15 @@ describe("Test Section", () => {
       3,
     );
     await waitFor(() => {
-      expect(uFake.el.props.aaa).to.deep.equal({ bbb: "ccc" });
-      expect(uFake.el.props.I18N).to.deep.equal({ ddd: "fff" });
+      expect(uFake.el.props.aaa).toEqual({ bbb: "ccc" });
+      expect(uFake.el.props.I18N).toEqual({ ddd: "fff" });
     });
   });
 
   it("Section is not existed", async () => {
     render(<FakeComponent name="xxx" />);
     await act(() => dispatch({ section: null }), 3);
-    expect("undefined" === typeof uFake.el).to.be.true;
+    expect("undefined" === typeof uFake.el).toBe(true);
   });
 
   it("Section with empty child", async () => {
@@ -86,7 +85,7 @@ describe("Test Section", () => {
       3,
     );
     const wrap = render(<Section name="test"></Section>);
-    expect(wrap.html()).to.be.empty;
+    expect(wrap.html()).toBeEmpty();
   });
 
   it("Section is existed with immutable", async () => {
@@ -107,8 +106,8 @@ describe("Test Section", () => {
       3,
     );
     await waitFor(() => {
-      expect(uFake.el.props.aaa.toJS()).to.deep.equal({ bbb: "ccc" });
-      expect(uFake.el.props.I18N.toJS()).to.deep.equal({ ddd: "fff" });
+      expect(uFake.el.props.aaa.toJS()).toEqual({ bbb: "ccc" });
+      expect(uFake.el.props.I18N.toJS()).toEqual({ ddd: "fff" });
     });
   });
 
@@ -117,7 +116,7 @@ describe("Test Section", () => {
     await act(() => dispatch({ section: null }), 5);
     await act(()=>{});
     await waitFor(() => {
-      expect("undefined" === typeof uFake.el).to.be.true;
+      expect("undefined" === typeof uFake.el).toBe(true);
     });
   });
 
@@ -150,7 +149,7 @@ describe("Test Section", () => {
       5,
     );
     await waitFor(() => {
-      expect(uFake.el.getAttribute("name")).to.equal("test");
+      expect(uFake.el.getAttribute("name")).toBe("test");
     });
   });
 
@@ -183,7 +182,7 @@ describe("Test Section", () => {
       5,
     );
     await waitFor(() =>
-      expect(uFake.el.getAttribute("name")).to.equal("test2"),
+      expect(uFake.el.getAttribute("name")).toBe("test2"),
     );
   });
 
@@ -222,8 +221,8 @@ describe("Test Section", () => {
       3,
     );
     await waitFor(() => {
-      expect(uFake.el1.getAttribute("name")).to.be.null;
-      expect(uFake.el2.getAttribute("name")).to.equal("test2");
+      expect(uFake.el1.getAttribute("name")).toBeNull();
+      expect(uFake.el2.getAttribute("name")).toBe("test2");
     });
   });
 });

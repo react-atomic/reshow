@@ -1,7 +1,6 @@
-import { describe, it, beforeEach, afterEach } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import { cleanIt, jsdom } from "reshow-unit";
-import { expect } from "chai";
 import getUrlReducer from "../urlStore";
 
 describe("Test set New Url", () => {
@@ -16,18 +15,18 @@ describe("Test set New Url", () => {
   });
 
   it("test dispatch url from action", () => {
-    expect(document.URL).to.equal("http://localhost/");
+    expect(document.URL).toBe("http://localhost/");
     urlDispatch({
       type: "url",
       url: "http://localhost/a",
     });
-    expect(document.URL).to.equal("http://localhost/a");
+    expect(document.URL).toBe("http://localhost/a");
   });
 
   it("test dispatch url from params", () => {
-    expect(document.URL).to.equal("http://localhost/");
+    expect(document.URL).toBe("http://localhost/");
     urlDispatch("url", { url: "http://localhost/b" });
-    expect(document.URL).to.equal("http://localhost/b");
+    expect(document.URL).toBe("http://localhost/b");
   });
 
   it("test clean group url", () => {
@@ -36,18 +35,18 @@ describe("Test set New Url", () => {
       group: "foo",
       params: { foo: "foo", bar: "bar" },
     });
-    expect(document.URL).to.equal("http://localhost/?foo=foo&bar=bar");
+    expect(document.URL).toBe("http://localhost/?foo=foo&bar=bar");
     urlDispatch({
       type: "query",
       group: "foo",
       params: { a: "a" },
     });
-    expect(document.URL).to.equal("http://localhost/?foo=foo&bar=bar&a=a");
+    expect(document.URL).toBe("http://localhost/?foo=foo&bar=bar&a=a");
     urlDispatch({
       type: "query",
       params: { b: "b" },
     });
-    expect(document.URL).to.equal("http://localhost/?&b=b");
+    expect(document.URL).toBe("http://localhost/?&b=b");
   });
 
   it("test clean group url from empty", () => {
@@ -55,14 +54,14 @@ describe("Test set New Url", () => {
       type: "query",
       params: { foo: "foo", bar: "bar" },
     });
-    expect(document.URL).to.equal("http://localhost/?foo=foo&bar=bar");
+    expect(document.URL).toBe("http://localhost/?foo=foo&bar=bar");
     urlDispatch({
       type: "query",
       group: "foo",
       params: { a: "a" },
     });
-    expect(document.URL).to.equal("http://localhost/?foo=foo&bar=bar&a=a");
+    expect(document.URL).toBe("http://localhost/?foo=foo&bar=bar&a=a");
     urlDispatch({ type: "query" });
-    expect(document.URL).to.equal("http://localhost/?foo=foo&bar=bar");
+    expect(document.URL).toBe("http://localhost/?foo=foo&bar=bar");
   });
 });

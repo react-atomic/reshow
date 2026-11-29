@@ -3,8 +3,7 @@
  * @typedef {import("../type").ActionObject} ActionObject
  */
 
-import { beforeEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { beforeEach, describe, expect, it } from "bun:test";
 import { mock } from "bun:test";
 import { createReducer, getMitt } from "../createReducer";
 
@@ -19,35 +18,35 @@ describe("Test createReducer", () => {
       const [store, dispatch] = reducer;
       const action = { aaa: "bbb" };
       dispatch(action);
-      expect(store.getState()).to.deep.equal(action);
+      expect(store.getState()).toEqual(action);
     });
     it("dispatch empty", () => {
       const [store, dispatch] = reducer;
       dispatch();
-      expect(store.getState()).to.be.empty;
+      expect(store.getState()).toBeEmpty();
     });
     it("could support text dispatch", () => {
       const [store, dispatch] = reducer;
       dispatch("xxx");
-      expect(store.getState()).to.deep.equal({ type: "xxx" });
+      expect(store.getState()).toEqual({ type: "xxx" });
     });
     it("it could dispatch with function", () => {
       const [store, dispatch] = reducer;
       dispatch(() => "xxx");
-      expect(store.getState()).to.deep.equal("xxx");
+      expect(store.getState()).toEqual("xxx");
       dispatch((/** @type any*/ prev) => prev + "yyy");
-      expect(store.getState()).to.deep.equal("xxxyyy");
+      expect(store.getState()).toEqual("xxxyyy");
     });
     it("it could dispatch boolean", () => {
       const [store, dispatch] = createReducer(
         (_state, action) => ({ foo: action }),
         { foo: true },
       );
-      expect(store.getState()).to.deep.equal({ foo: true });
+      expect(store.getState()).toEqual({ foo: true });
       dispatch(false);
-      expect(store.getState()).to.deep.equal({ foo: false });
+      expect(store.getState()).toEqual({ foo: false });
       dispatch(true);
-      expect(store.getState()).to.deep.equal({ foo: true });
+      expect(store.getState()).toEqual({ foo: true });
     });
   });
 
@@ -57,9 +56,9 @@ describe("Test createReducer", () => {
         (_state, /**@type number*/ action) => ({ foo: action }),
         { foo: 1 },
       );
-      expect(store.getState()).to.deep.equal({ foo: 1 });
+      expect(store.getState()).toEqual({ foo: 1 });
       dispatch("");
-      expect(store.getState()).to.deep.equal({ foo: { type: "" } });
+      expect(store.getState()).toEqual({ foo: { type: "" } });
     });
     it("dispatch with string", () => {
       const [store, dispatch] = createReducer(
@@ -68,9 +67,9 @@ describe("Test createReducer", () => {
         },
         { foo: "bar" },
       );
-      expect(store.getState()).to.deep.equal({ foo: "bar" });
+      expect(store.getState()).toEqual({ foo: "bar" });
       dispatch("");
-      expect(store.getState()).to.deep.equal({ foo: "" });
+      expect(store.getState()).toEqual({ foo: "" });
     });
   });
 
@@ -80,7 +79,7 @@ describe("Test createReducer", () => {
       uMitt.add((state) => state + 1);
       uMitt.add((state) => state + 2);
       const actual = uMitt.emit("foo")();
-      expect(actual).to.equal("foo12");
+      expect(actual).toBe("foo12");
     });
   });
 
@@ -90,7 +89,7 @@ describe("Test createReducer", () => {
     store.addListener(callback);
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.mock.calls.length > 0).to.be.true;
+    expect(callback.mock.calls.length > 0).toBe(true);
   });
 
   it("Test lazy initState with number", () => {
@@ -99,7 +98,7 @@ describe("Test createReducer", () => {
       () => 111,
     );
     dispatch(null);
-    expect(store.getState()).to.equal(111);
+    expect(store.getState()).toBe(111);
   });
 
   it("Test lazy initState with object", () => {
@@ -108,15 +107,15 @@ describe("Test createReducer", () => {
       () => ({ foo: "bar" }),
     );
     dispatch(null);
-    expect(store.getState()).to.deep.equal({});
+    expect(store.getState()).toEqual({});
   });
 
   it("Test reset", () => {
     const [store, dispatch] = createReducer(() => "bar", "foo");
     dispatch(null);
-    expect(store.getState()).to.equal("bar");
+    expect(store.getState()).toBe("bar");
     store.reset();
-    expect(store.getState()).to.equal("foo");
+    expect(store.getState()).toBe("foo");
   });
 
   it("Test reset event", async () => {
@@ -125,10 +124,10 @@ describe("Test createReducer", () => {
     store.addListener(callback);
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.mock.calls.length).to.equal(1);
+    expect(callback.mock.calls.length).toBe(1);
     store.reset();
     dispatch();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(callback.mock.calls.length).to.equal(1);
+    expect(callback.mock.calls.length).toBe(1);
   });
 });

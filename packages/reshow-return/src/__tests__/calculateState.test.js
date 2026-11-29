@@ -1,5 +1,4 @@
-import { beforeEach, describe, it } from "bun:test";
-import { expect } from "chai";
+import { beforeEach, describe, expect, it } from "bun:test";
 import { ImmutableStore, Map, mergeMap, fromJS, toJS } from "reshow-flux";
 
 import options from "../connectOptions";
@@ -37,7 +36,7 @@ describe("Test calculateState", () => {
         store: pageStore,
       }
     );
-    expect(actual.bar instanceof Map).to.be.true;
+    expect(actual.bar instanceof Map).toBe(true);
   });
 
   it("path data with immutable not exits", () => {
@@ -49,8 +48,8 @@ describe("Test calculateState", () => {
         store: pageStore,
       }
     );
-    expect(toJS(acture.bar)).to.deep.equal({ foo1: "bar1" });
-    expect(acture.foo).to.be.undefined;
+    expect(toJS(acture.bar)).toEqual({ foo1: "bar1" });
+    expect(acture.foo).toBeUndefined();
   });
 
   it("path data with non immutable", () => {
@@ -62,7 +61,7 @@ describe("Test calculateState", () => {
         store: pageStore,
       }
     );
-    expect(acture.bar).to.deep.equal({ foo1: "bar1" });
+    expect(acture.bar).toEqual({ foo1: "bar1" });
   });
 
 
@@ -75,7 +74,7 @@ describe("Test calculateState", () => {
         store: pageStore,
       }
     );
-    expect(toJS(acture.foo)).to.deep.equal({ foo1: "bar1" });
+    expect(toJS(acture.foo)).toEqual({ foo1: "bar1" });
   });
 
 });

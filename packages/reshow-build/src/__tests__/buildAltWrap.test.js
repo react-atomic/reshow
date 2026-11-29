@@ -2,8 +2,7 @@
 
 import * as React from "react";
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 
 import build from "../index";
@@ -14,7 +13,7 @@ describe("Test altWrap", () => {
       return build("test", { altWrap: <div /> })();
     };
     const wrap = render(<FakeDom />);
-    expect(wrap.html()).to.equal("<div>test</div>");
+    expect(wrap.html()).toBe("<div>test</div>");
   });
 
   it("test altWrap after function call", () => {
@@ -25,7 +24,7 @@ describe("Test altWrap", () => {
       })({ "data-foo": "bar" });
     };
     const wrap = render(<FakeDom />);
-    expect(wrap.html()).to.equal('<div data-foo="bar">after-func-call</div>');
+    expect(wrap.html()).toBe('<div data-foo="bar">after-func-call</div>');
   });
 
   it("test altWrap after function call and unset props", () => {
@@ -42,6 +41,6 @@ describe("Test altWrap", () => {
       )({ "data-foo": "foo", "data-bar": "bar" });
     };
     const wrap = render(<FakeDom />);
-    expect(wrap.html()).to.equal('<div data-bar="bar">after-func-call</div>');
+    expect(wrap.html()).toBe('<div data-bar="bar">after-func-call</div>');
   });
 });

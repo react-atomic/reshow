@@ -1,11 +1,10 @@
-import { afterAll, beforeAll, describe, it } from "bun:test";
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import setPrototypeOf from "../setPrototypeOf";
 import _getPrototypeOf from "../getPrototypeOf";
 import _createClass from "../createClass";
 import _possibleConstructorReturn from "../possibleConstructorReturn";
 import _defineProperty from "../defineProperty";
 import _assertThisInitialized from "../assertThisInitialized";
-import { expect } from "chai";
 
 describe("Test IE10 Inherit", () => {
   let reset;
@@ -108,11 +107,11 @@ describe("Test IE10 Inherit", () => {
   it("Test inherits", () => {
     Object.setPrototypeOf = null;
     const obj = new C();
-    expect(obj.a_static()).to.equal("a-static");
-    expect(obj.b_static()).to.equal("b-static");
-    expect(obj.c_static()).to.equal("c-static");
-    expect(obj.a_func()).to.equal("a-func");
-    expect(obj.b_func()).to.equal("b-func");
-    expect(obj.c_func()).to.equal("c-func");
+    expect(obj.a_static()).toBe("a-static");
+    expect(obj.b_static()).toBe("b-static");
+    expect(obj.c_static()).toBe("c-static");
+    expect(obj.a_func()).toBe("a-func");
+    expect(obj.b_func()).toBe("b-func");
+    expect(obj.c_func()).toBe("c-func");
   });
 });

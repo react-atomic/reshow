@@ -2,8 +2,7 @@
 import * as React from "react";
 const { PureComponent } = React;
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 
 import build from "../index";
@@ -12,7 +11,7 @@ describe("Test build render", () => {
   it("test build native html", () => {
     const vdom = /**@type React.ReactElement*/ (build("a")());
     const actual = render(vdom).html();
-    expect(actual).to.equal("<a></a>");
+    expect(actual).toBe("<a></a>");
   });
 
   it("test function return another component", () => {
@@ -26,7 +25,7 @@ describe("Test build render", () => {
     };
     const vDom = /**@type React.ReactElement*/ (build(func)({ foo: "bar3" }));
     const html = render(vDom).html();
-    expect(html).to.equal("<div>bar3</div>");
+    expect(html).toBe("<div>bar3</div>");
   });
 
   it("test with anonymous func and child", () => {
@@ -40,8 +39,8 @@ describe("Test build render", () => {
     const stateFuncHtml = render(<div>{stateFuncBuildDom}</div>).html();
     const expected =
       '<div><div id="root"><div id="1"></div><div id="2"></div></div></div>';
-    expect(html).to.equal(expected);
-    expect(stateFuncHtml).to.equal(expected);
+    expect(html).toBe(expected);
+    expect(stateFuncHtml).toBe(expected);
   });
 
   it("test with component", () => {
@@ -50,7 +49,7 @@ describe("Test build render", () => {
       build(FakeComponent)({ foo: "bar" })
     );
     const html = render(vDom).html();
-    expect(html).to.equal("<div>bar</div>");
+    expect(html).toBe("<div>bar</div>");
   });
 
   it("test with instance", () => {
@@ -59,7 +58,7 @@ describe("Test build render", () => {
       build(<FakeComponent />)({ foo: "bar1" })
     );
     const html = render(vDom).html();
-    expect(html).to.equal("<div>bar1</div>");
+    expect(html).toBe("<div>bar1</div>");
   });
 
   it("test with class component", () => {
@@ -72,7 +71,7 @@ describe("Test build render", () => {
       build(FakeComponent)({ foo: "bar2" })
     );
     const html = render(vDom).html();
-    expect(html).to.equal("<div>bar2</div>");
+    expect(html).toBe("<div>bar2</div>");
   });
 
   it("test with clone and child", () => {
@@ -85,7 +84,7 @@ describe("Test build render", () => {
     const html = render(
       <FakeComponent id="foo" comp={<div>foo</div>} />,
     ).html();
-    expect(html).to.equal('<div id="foo">bar</div>');
+    expect(html).toBe('<div id="foo">bar</div>');
   });
 
   it("test with class and child", () => {
@@ -98,6 +97,6 @@ describe("Test build render", () => {
       build(FakeComponent)({ id: "foo" }, "hello")
     );
     const html = render(vDom).html();
-    expect(html).to.equal('<div id="foo">hello</div>');
+    expect(html).toBe('<div id="foo">hello</div>');
   });
 });

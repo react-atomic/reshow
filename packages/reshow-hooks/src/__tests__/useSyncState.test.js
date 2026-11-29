@@ -1,6 +1,5 @@
-import { describe, it, mock } from "bun:test";
+import { describe, expect, it, mock } from "bun:test";
 import { useRef, useEffect } from "react";
-import { expect } from "chai";
 import { render, waitFor, act } from "reshow-unit";
 
 import useSyncState from "../useSyncState";
@@ -12,7 +11,7 @@ describe("test useSyncState", () => {
       return <div>{state}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal(`<div>foo</div>`);
+    expect(wrap.html()).toBe(`<div>foo</div>`);
   });
 
   it("should sync", () => {
@@ -31,10 +30,10 @@ describe("test useSyncState", () => {
       return <div>{state}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal(`<div>bar</div>`);
-    expect(gFoo1.current).to.equal("foo");
-    expect(gFoo2).to.equal("foo");
-    expect(gFoo3).to.equal("bar");
+    expect(wrap.html()).toBe(`<div>bar</div>`);
+    expect(gFoo1.current).toBe("foo");
+    expect(gFoo2).toBe("foo");
+    expect(gFoo3).toBe("bar");
   });
 
   it("test set callback", () => {
@@ -52,8 +51,8 @@ describe("test useSyncState", () => {
       return <div>{state}</div>;
     };
     const wrap = render(<Comp />);
-    expect(wrap.html()).to.equal(`<div>bar</div>`);
-    expect(gFoo1).to.equal("foo");
+    expect(wrap.html()).toBe(`<div>bar</div>`);
+    expect(gFoo1).toBe("foo");
   });
 
   it("test render times", async () => {
@@ -66,10 +65,10 @@ describe("test useSyncState", () => {
       return <div>{state}</div>;
     };
     await render(<Comp />);
-    expect(spy.mock.calls.length <= 2).to.be.true;
+    expect(spy.mock.calls.length <= 2).toBe(true);
     await act(() => gSet("foobar"));
-    expect(spy.mock.calls.length <= 4).to.be.true;
+    expect(spy.mock.calls.length <= 4).toBe(true);
     await act(() => gSet("foobar"));
-    expect(spy.mock.calls.length <= 4).to.be.true;
+    expect(spy.mock.calls.length <= 4).toBe(true);
   });
 });

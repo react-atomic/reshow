@@ -1,6 +1,5 @@
-import { describe, it } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import { useRef, useState } from "react";
-import { expect } from "chai";
 import { render, act, waitFor } from "reshow-unit";
 
 import useSyncChange from "../useSyncChange";
@@ -20,12 +19,12 @@ describe("test useSyncChange", () => {
     };
     const wrap = render(<Comp />);
     await waitFor(() => {
-      expect(wrap.html()).to.equal("<div></div>");
+      expect(wrap.html()).toBe("<div></div>");
     });
     await act(() => gSet("bar"));
 
     await waitFor(() => {
-      expect(wrap.html()).to.equal("<div>bar</div>");
+      expect(wrap.html()).toBe("<div>bar</div>");
     });
   });
 });

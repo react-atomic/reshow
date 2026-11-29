@@ -1,5 +1,4 @@
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 
 import options from "../connectOptions";
 const { reset } = options;
@@ -11,6 +10,6 @@ describe("Test reset", () => {
       "data-foo": "bar",
     };
     reset(a);
-    expect(a.immutable).to.be.undefined;
+    expect(a.immutable).toBeUndefined();
   });
 });

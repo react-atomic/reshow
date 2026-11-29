@@ -1,8 +1,7 @@
-import { describe, it, afterEach } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 
 import React, { PureComponent } from "react";
 
-import { expect } from "chai";
 import { act, render, waitFor, cleanIt } from "reshow-unit";
 import { REAL_TIME_DATA_KEY } from "reshow-constant";
 
@@ -44,14 +43,14 @@ describe("Test RealTimeReturn", () => {
   it("dispatch Page State first", async () => {
     uWrap = render(<FakeComponent />);
     await act(() => dispatch({ data: "foo" }));
-    await waitFor(() => expect(uFake.el.props.data).to.equal("foo"));
+    await waitFor(() => expect(uFake.el.props.data).toBe("foo"));
     await act(() => {
       dispatch({
         type: "realTime",
         params: { [REAL_TIME_DATA_KEY]: { data: "bar" } },
       });
     }, 3);
-    await waitFor(() => expect(uFake.el.props.data).to.equal("bar"));
+    await waitFor(() => expect(uFake.el.props.data).toBe("bar"));
   });
 
   it("dispatch Realtime State first and not reset", async () => {
@@ -62,11 +61,11 @@ describe("Test RealTimeReturn", () => {
         params: { [REAL_TIME_DATA_KEY]: { data: "bar" } },
       }),
     );
-    expect(uFake.el.props.data).to.equal("bar");
+    expect(uFake.el.props.data).toBe("bar");
     await act(() => dispatch("realTime"));
     await act(() => dispatch({ data: "foo" }));
     await act(() => {});
-    await waitFor(() => expect(uFake.el.props.data).to.equal("bar"));
+    await waitFor(() => expect(uFake.el.props.data).toBe("bar"));
   });
 
   it("test realtime reset", async () => {
@@ -79,10 +78,10 @@ describe("Test RealTimeReturn", () => {
         }),
       5,
     );
-    expect(uFake.el.props.data).to.equal("bar");
+    expect(uFake.el.props.data).toBe("bar");
     await act(() => dispatch("realTime"));
     await act(() => dispatch({ data: "foo" }), 5);
     await act(() => {});
-    await waitFor(() => expect(uFake.el.props.data).to.be.null);
+    await waitFor(() => expect(uFake.el.props.data).toBeNull());
   });
 });

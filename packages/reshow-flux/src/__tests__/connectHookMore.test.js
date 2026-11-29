@@ -3,9 +3,8 @@
 import * as React from "react";
 const { Component } = React;
 import { createReducer } from "reshow-flux-base";
-import { afterEach, beforeEach, describe, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { cleanup } from "@testing-library/react";
-import { expect } from "chai";
 import { act, render, screen } from "reshow-unit";
 
 import useConnect from "../useConnect";
@@ -33,7 +32,7 @@ describe("Test Connect hook for more test", () => {
     };
     render(<FakeComponent />);
     await act(() => dispatch({ foo: "bar" }), 5);
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(screen().getByRole("udom").outerHTML).toBe(
       `<div role="udom">bar</div>`,
     );
   });
@@ -54,20 +53,20 @@ describe("Test Connect hook for more test", () => {
       })(props);
       return <div role="udom">{state.aaa}</div>;
     };
-    expect(calculateTimes).to.equal(0);
+    expect(calculateTimes).toBe(0);
     await act(() => (wrap = render(<FakeComponent />)));
-    expect(calculateTimes >= 2).to.be.true; //init and handlchange
+    expect(calculateTimes >= 2).toBe(true); //init and handlchange
     await act(() => {
       dispatch({ aaa: "Hello dispatcher!" });
     }, 5);
     const dispatchCalculateTimes = calculateTimes;
-    expect(dispatchCalculateTimes >= 3).to.be.true;
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(dispatchCalculateTimes >= 3).toBe(true);
+    expect(screen().getByRole("udom").outerHTML).toBe(
       `<div role="udom">Hello dispatcher!</div>`,
     );
     await act(() => wrap.unmount());
     dispatch({ aaa: "Hello Unmount!" });
-    expect(calculateTimes).to.equal(dispatchCalculateTimes);
+    expect(calculateTimes).toBe(dispatchCalculateTimes);
   });
 
   it("could work withProps", async () => {
@@ -110,14 +109,14 @@ describe("Test Connect hook for more test", () => {
     }
     render(<Parent />);
 
-    expect(getStoresProps).to.deep.include({ foo: null });
-    expect(calculateStateProps).to.deep.include({ foo: null });
+    expect(getStoresProps).toMatchObject({ foo: null });
+    expect(calculateStateProps).toMatchObject({ foo: null });
     await act(() => changeFoo("bar"));
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(screen().getByRole("udom").outerHTML).toBe(
       `<div role="udom">bar</div>`,
     );
-    expect(getStoresProps).to.deep.include({ foo: "bar" });
-    expect(calculateStateProps).to.deep.include({ foo: "bar" });
+    expect(getStoresProps).toMatchObject({ foo: "bar" });
+    expect(calculateStateProps).toMatchObject({ foo: "bar" });
   });
 
   it("could work with empty calculateState", () => {
@@ -131,7 +130,7 @@ describe("Test Connect hook for more test", () => {
     };
 
     render(<FakeComponent bar="bbb" />);
-    expect(screen().getByRole("udom").outerHTML).to.equal(
+    expect(screen().getByRole("udom").outerHTML).toBe(
       `<div role="udom" data-bar="bbb"></div>`,
     );
   });

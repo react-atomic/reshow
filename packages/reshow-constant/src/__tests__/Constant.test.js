@@ -1,7 +1,6 @@
 //@ts-check
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 
 import {
   UNDEFINED,
@@ -27,121 +26,121 @@ import {
 
 describe("Test Constant", () => {
   it("test default", () => {
-    expect(DEFAULT).to.equal("default");
+    expect(DEFAULT).toBe("default");
   });
 
   it("test script", () => {
-    expect(SCRIPT).to.equal("script");
+    expect(SCRIPT).toBe("script");
   });
 
   it("test TYPE_ERROR", () => {
-    expect(TYPE_ERROR).to.equal("TypeError");
+    expect(TYPE_ERROR).toBe("TypeError");
   });
 });
 
 describe("Test Basic Type", () => {
   it("test undefined", () => {
-    expect(UNDEFINED).to.equal("undefined");
+    expect(UNDEFINED).toBe("undefined");
   });
 
   it("test function", () => {
-    expect(FUNCTION).to.equal("function");
+    expect(FUNCTION).toBe("function");
   });
 
   it("test object", () => {
-    expect(OBJECT).to.equal("object");
+    expect(OBJECT).toBe("object");
   });
 
   it("test string", () => {
-    expect(STRING).to.equal("string");
+    expect(STRING).toBe("string");
   });
 
   it("test symbol", () => {
-    expect(SYMBOL).to.equal("symbol");
+    expect(SYMBOL).toBe("symbol");
   });
 });
 
 describe("Test Type", () => {
   it("test type undefined", () => {
-    expect(T_UNDEFINED).to.be.undefined;
+    expect(T_UNDEFINED).toBeUndefined();
   });
 
   it("test type null", () => {
-    expect(T_NULL).to.be.null;
+    expect(T_NULL).toBeNull();
   });
 
   it("test type true", () => {
-    expect(T_TRUE).to.be.true;
+    expect(T_TRUE).toBe(true);
   });
 
   it("test type false", () => {
-    expect(T_FALSE).to.be.false;
+    expect(T_FALSE).toBe(false);
   });
 });
 
 describe("Test FUNCTION", () => {
   it("test keys", () => {
     const a = { foo: "bar" };
-    expect(KEYS(a)).to.deep.equal(["foo"]);
+    expect(KEYS(a)).toEqual(["foo"]);
   });
 
   describe("Test IS_ARRAY", () => {
     it("test isArray to true", () => {
       const a = ["foo"];
-      expect(IS_ARRAY(a)).to.be.true;
+      expect(IS_ARRAY(a)).toBe(true);
     });
 
     it("test is not Array", () => {
       const a = { foo: "bar" };
-      expect(IS_ARRAY(a)).to.be.false;
+      expect(IS_ARRAY(a)).toBe(false);
     });
   });
 
   describe("Test OBJ_SIZE", () => {
     it("test is empty obj", () => {
-      expect(OBJ_SIZE(null)).to.equal(0);
+      expect(OBJ_SIZE(null)).toBe(0);
     });
 
     it("test is empty obj length", () => {
-      expect(OBJ_SIZE({})).to.equal(0);
+      expect(OBJ_SIZE({})).toBe(0);
     });
 
     it("test is not empty obj", () => {
-      expect(OBJ_SIZE({ foo: "bar" })).to.equal(1);
+      expect(OBJ_SIZE({ foo: "bar" })).toBe(1);
     });
   });
 
   describe("Test NEW_OBJ", () => {
     it("basic", () => {
-      expect(NEW_OBJ()).to.deep.equal({});
+      expect(NEW_OBJ()).toEqual({});
     });
   });
 
   describe("Test HAS", () => {
     it("test hasOwnProperty", () => {
-      expect(HAS({ foo: "bar" }, "foo")).to.be.true;
+      expect(HAS({ foo: "bar" }, "foo")).toBe(true);
     });
     it("test Object.create(null)", () => {
       const foo = Object.create(null);
       foo.prop = "exists";
-      expect(HAS(foo, "prop")).to.be.true;
+      expect(HAS(foo, "prop")).toBe(true);
     });
     it("test null or undefined", () => {
-      expect(HAS(null)).to.be.false;
-      expect(HAS(undefined)).to.be.false;
+      expect(HAS(null)).toBe(false);
+      expect(HAS(undefined)).toBe(false);
     });
     it("test key is null  or undefined", () => {
-      expect(HAS({}, null)).to.be.false;
-      expect(HAS({}, undefined)).to.be.false;
+      expect(HAS({}, null)).toBe(false);
+      expect(HAS({}, undefined)).toBe(false);
     });
   });
 });
 
 describe("Test Reshow Specific", () => {
   it("test REAL_TIME_URL", () => {
-    expect(REAL_TIME_URL).to.equal("--rtime-url--");
+    expect(REAL_TIME_URL).toBe("--rtime-url--");
   });
   it("test REAL_TIME_DATA_KEY", () => {
-    expect(REAL_TIME_DATA_KEY).to.equal("--rtime-data--");
+    expect(REAL_TIME_DATA_KEY).toBe("--rtime-data--");
   });
 });

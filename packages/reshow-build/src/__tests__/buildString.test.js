@@ -1,8 +1,7 @@
 //@ts-check
 import * as React from "react";
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 
 import build from "../index";
@@ -11,13 +10,13 @@ describe("Test string render", () => {
   it("test build string", () => {
     const vdom = /**@type React.ReactElement*/ (build("Foo Bar")());
     const actual = render(vdom).html();
-    expect(actual).to.equal("<span>Foo Bar</span>");
+    expect(actual).toBe("<span>Foo Bar</span>");
   });
 
   it("test build string with child", () => {
     const vdom = /**@type React.ReactElement*/ (build("Foo Bar")({}, <div />));
     const actual = render(vdom).html();
-    expect(actual).to.equal("<span>Foo Bar</span>");
+    expect(actual).toBe("<span>Foo Bar</span>");
   });
 
   it("test build string with params has child", () => {
@@ -27,14 +26,14 @@ describe("Test string render", () => {
       );
       render(vdom).html();
     };
-    expect(run).throw(TypeError);
+    expect(run).toThrow(TypeError);
   });
 
   for (let i = 1, j = 7; i < j; i++) {
     it(`test render h${i}`, () => {
       const vdom = /**@type React.ReactElement*/ (build(`h${i}`)());
       const actual = render(vdom).html();
-      expect(actual).to.equal(`<h${i}></h${i}>`);
+      expect(actual).toBe(`<h${i}></h${i}>`);
     });
   }
 
@@ -42,7 +41,7 @@ describe("Test string render", () => {
     it(`test render h${i}`, () => {
       const vdom = /**@type React.ReactElement*/ (build(`h${i}`)());
       const actual = render(vdom).html();
-      expect(actual).to.equal(`<span>h${i}</span>`);
+      expect(actual).toBe(`<span>h${i}</span>`);
     });
   });
 });

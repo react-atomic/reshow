@@ -1,6 +1,5 @@
-import { describe, it } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import iterableToArrayLimit from "../iterableToArrayLimit";
-import { expect } from "chai";
 
 describe("Test iterableToArrayLimit", () => {
   it("basic test", () => {
@@ -10,8 +9,8 @@ describe("Test iterableToArrayLimit", () => {
       c: true,
     };
     const arr = iterableToArrayLimit(obj, 2);
-    expect(arr[0]).to.equal(obj.a);
-    expect(arr[1]).to.equal(obj.b);
-    expect(arr.length).to.equal(2);
+    expect(arr[0]).toBe(obj.a);
+    expect(arr[1]).toBe(obj.b);
+    expect(arr.length).toBe(2);
   });
 });

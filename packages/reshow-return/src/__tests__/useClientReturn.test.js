@@ -1,7 +1,6 @@
 // @ts-check
 
-import { describe, it } from "bun:test";
-import { expect } from "chai";
+import { describe, expect, it } from "bun:test";
 import { render } from "reshow-unit";
 import { createReducer } from "reshow-flux-base";
 import * as React from "react";
@@ -19,7 +18,7 @@ describe("Test useClientReturn", () => {
       return state.foo;
     };
     const wrap = render(<Dom />);
-    expect(wrap.html()).to.equal("bar");
+    expect(wrap.html()).toBe("bar");
   });
 
 

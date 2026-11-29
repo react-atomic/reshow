@@ -52,7 +52,6 @@ workflows:
             parameters:
               test-dir:
                 - "./"
-                - "packages/generator-reshow"
                 - "packages/reshow-app"
                 - "packages/reshow-build"
                 - "packages/reshow-constant"
@@ -65,6 +64,3 @@ workflows:
                 - "packages/reshow-unit"
                 - "packages/reshow-url"
                 - "packages/reshow-worker"
-                - "packages/yo-reshow"
-                - "packages/yo-unit"
-                - "packages/yonpx"

@@ -1,7 +1,6 @@
-import { describe, it, afterAll } from "bun:test";
+import { afterAll, describe, expect, it } from "bun:test";
 
 import React from "react";
-import { expect } from "chai";
 import { render, cleanIt, jsdom } from "reshow-unit";
 jsdom(null, { url: "http://localhost" });
 import { AjaxPage, ajaxDispatch } from "organism-react-ajax";
@@ -15,7 +14,7 @@ describe("Test Handle New Url", () => {
 
   it("test history back", (done) => {
     const myUpdate = () => {
-      expect(true).to.be.true;
+      expect(true).toBe(true);
       done();
     };
     ajaxDispatch({ onUrlChange: myUpdate });
