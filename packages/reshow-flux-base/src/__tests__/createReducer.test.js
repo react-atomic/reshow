@@ -1,12 +1,9 @@
 // @ts-check
 /**
- * @typedef {import("mocha")}
- */
-
-/**
  * @typedef {import("../type").ActionObject} ActionObject
  */
 
+import { beforeEach, describe, it } from "bun:test";
 import { expect } from "chai";
 import * as sinon from "sinon";
 import { createReducer, getMitt } from "../createReducer";
@@ -87,15 +84,13 @@ describe("Test createReducer", () => {
     });
   });
 
-  it("Emit with custom event", (done) => {
+  it("Emit with custom event", async () => {
     const [store, dispatch] = reducer;
     const callback = sinon.spy(() => null);
     store.addListener(callback);
     dispatch();
-    setTimeout(() => {
-      expect(callback.called).to.be.true;
-      done();
-    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(callback.called).to.be.true;
   });
 
   it("Test lazy initState with number", () => {
@@ -124,19 +119,16 @@ describe("Test createReducer", () => {
     expect(store.getState()).to.equal("foo");
   });
 
-  it("Test reset event", (done) => {
+  it("Test reset event", async () => {
     const [store, dispatch] = reducer;
     const callback = sinon.spy(() => null);
     store.addListener(callback);
     dispatch();
-    setTimeout(() => {
-      expect(callback.callCount).to.equal(1);
-      store.reset();
-      dispatch();
-      setTimeout(() => {
-        expect(callback.callCount).to.equal(1);
-        done();
-      });
-    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(callback.callCount).to.equal(1);
+    store.reset();
+    dispatch();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(callback.callCount).to.equal(1);
   });
 });

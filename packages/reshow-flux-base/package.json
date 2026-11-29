@@ -1,5 +1,5 @@
 {
-  "version": "1.1.13",
+  "version": "1.2.0",
   "name": "reshow-flux-base",
   "repository": {
     "type": "git",
@@ -19,9 +19,9 @@
   "author": "Hill <hill@kimo.com>",
   "license": "ISC",
   "devDependencies": {
-    "@babel/cli": "^8.0.6",
-    "@babel/core": "^8.0.9",
-    "reshow-unit-dom": "*"
+    "@babel/cli": "^8.1.4",
+    "@babel/core": "^8.1.4",
+    "reshow-unit-dom": "^0.19.6"
   },
   "exports": {
     "types": "./types/index.d.ts",
@@ -36,10 +36,7 @@
     "build:es": "BABEL_ENV=es babel src -d build/es --out-file-extension .mjs --root-mode upward",
     "build:type": "npx -p typescript tsc src/*.js --allowjs --declaration --emitDeclarationOnly --skipLibCheck --module nodenext --declarationDir types",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
-    "mochaFor": "mocha",
-    "mocha": "npm run mochaFor -- 'build/es/**/__tests__/*.mjs'",
-    "test:report": "npm run build && npm run mochaFor -- --reporter mocha-junit-reporter --reporter-options mochaFile=./test_output/mocha.xml 'build/es/**/__tests__/*.mjs'",
-    "test": "npm run build && npm run mocha",
+    "test": "bun test",
     "prepublishOnly": "npm run test"
   },
   "types": "./types/index.d.ts",
