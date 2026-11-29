@@ -16,8 +16,4 @@ export type GetOutputProps = {
  * https://webpack.js.org/configuration/output/
  * @param {GetOutputProps} props
  */
-declare function getOutput({ path, confs, server }: GetOutputProps): {
-    filename: string;
-    path: string;
-    publicPath: any;
-};
+declare function getOutput({ path, confs, server }: GetOutputProps): Record<string, string>;

@@ -3,7 +3,7 @@ export type ReactRefreshPluginOptions = {
     /**
      * Enables the plugin forcefully.
      */
-    forceEnable?: boolean;
+    forceEnable?: boolean | undefined;
 };
 declare class ReactRefreshPlugin {
     /**
@@ -15,7 +15,7 @@ declare class ReactRefreshPlugin {
         /**
          * Enables the plugin forcefully.
          */
-        forceEnable?: boolean;
+        forceEnable?: boolean | undefined;
     };
     /**
      * Applies the plugin

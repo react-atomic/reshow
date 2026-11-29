@@ -1,7 +1,7 @@
 export default Reshow;
 declare class Reshow {
     static defaultProps: {
-        fallback: any;
+        fallback: null;
     };
     static getDerivedStateFromError(error: any): {
         hasError: true;

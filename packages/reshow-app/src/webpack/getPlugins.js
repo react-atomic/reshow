@@ -39,6 +39,7 @@ const getPlugins = ({
   server,
 }) => {
   ENABLE_SW = ENABLE_SW || confs.swDebug || false;
+  /** @type {Record<string, string>} */
   const processEnv = { ENABLE_SW: ENABLE_SW || "" };
   const plugins = [];
   if (root) {

@@ -3,19 +3,12 @@ export function webpackServerBuild(root: string, main: {
 }, lazyConfs?: any | undefined): {
     mode: string;
     devtool: boolean;
-    entry: {};
+    entry: {
+        [x: string]: string;
+    };
     externals: any;
-    output: {
-        filename: string;
-        path: string;
-        publicPath: any;
-    };
-    optimization: {
-        chunkIds: string;
-        moduleIds: string;
-        usedExports: string;
-        removeAvailableModules: boolean;
-    };
+    output: Record<string, string>;
+    optimization: Record<string, any>;
     plugins: any[];
     module: {
         rules: {
@@ -52,19 +45,12 @@ export function webpackServerBuild(root: string, main: {
 } | {
     mode: string;
     devtool: boolean;
-    entry: {};
+    entry: {
+        [x: string]: string;
+    };
     externals: any;
-    output: {
-        filename: string;
-        path: string;
-        publicPath: any;
-    };
-    optimization: {
-        chunkIds: string;
-        moduleIds: string;
-        usedExports: string;
-        removeAvailableModules: boolean;
-    };
+    output: Record<string, string>;
+    optimization: Record<string, any>;
     plugins: any[];
     module: {
         rules: {

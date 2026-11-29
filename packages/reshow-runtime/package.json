@@ -27,9 +27,7 @@
     "build:babel": "npm run build:cjs && npm run build:es",
     "build:dev": "npm run build:babel && npm run copy && cd build && yarn && npm run syncpkg",
     "build": "npm run clean && npm run build:dev",
-    "mochaFor": "mocha -r global-jsdom/register",
-    "mocha": "npm run mochaFor -- 'build/es/helpers/**/__tests__/*.mjs'",
-    "test": "npm run build && npm run mocha",
+    "test": "bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f)",
     "prepublishOnly": "echo should not publish && exit 1;"
   }
 }

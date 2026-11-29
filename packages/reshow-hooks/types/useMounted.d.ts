@@ -1,2 +1,2 @@
-declare const useMounted: () => () => undefined;
+declare const useMounted: () => () => any;
 export default useMounted;

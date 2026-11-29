@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "name": "reshow-flux-base",
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@babel/cli": "^8.1.4",
     "@babel/core": "^8.1.4",
-    "reshow-unit-dom": "^0.19.7"
+    "reshow-unit-dom": "^0.19.8"
   },
   "exports": {
     "types": "./types/index.d.ts",
@@ -36,7 +36,7 @@
     "build:es": "BABEL_ENV=es babel src -d build/es --out-file-extension .mjs --root-mode upward",
     "build:type": "npx -p typescript tsc src/*.js --allowjs --declaration --emitDeclarationOnly --skipLibCheck --module nodenext --declarationDir types",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
-    "test": "bun test",
+    "test": "npm run build && bun test --bail",
     "prepublishOnly": "npm run test"
   },
   "types": "./types/index.d.ts",

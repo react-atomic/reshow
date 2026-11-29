@@ -7,6 +7,9 @@
 import getTerser from "./getTerser";
 import { PRODUCTION } from "./const";
 
+/**
+ * @param {{ bustMode?: string }} props
+ */
 const getChunkConfig = ({ bustMode }) => ({
   chunks: "initial",
   filename:
@@ -48,6 +51,7 @@ const getOptimization = ({ mode, server, confs }) => {
     cacheGroups.defaultVendors = getVendor(chunkConfig);
     cacheGroups.libVendors = getLibVendor(chunkConfig);
   }
+  /** @type {Record<string, any>} */
   const results = {
     chunkIds: "total-size",
     moduleIds: "size",

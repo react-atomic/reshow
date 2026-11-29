@@ -3,23 +3,23 @@ export type ESModuleOptions = {
     /**
      * Files to explicitly exclude from flagged as ES Modules.
      */
-    exclude?: string | RegExp | Array<string | RegExp>;
+    exclude?: string | RegExp | (string | RegExp)[] | undefined;
     /**
      * Files to explicitly include for flagged as ES Modules.
      */
-    include?: string | RegExp | Array<string | RegExp>;
+    include?: string | RegExp | (string | RegExp)[] | undefined;
 };
 export type ReactRefreshLoaderOptions = {
     /**
      * Enables usage of ES6 `const` and `let` in generated runtime code.
      */
-    const?: boolean;
+    const?: boolean | undefined;
     /**
      * Enables strict ES Modules compatible runtime.
      */
-    esModule?: boolean | ESModuleOptions;
+    esModule?: boolean | ESModuleOptions | undefined;
 };
-export type MatchObject = (str?: string) => boolean;
+export type MatchObject = (str?: string | undefined) => boolean;
 export type InjectLoaderOptions = {
     /**
      * A function to include/exclude files to be processed.
@@ -28,7 +28,7 @@ export type InjectLoaderOptions = {
     /**
      * Options passed to the loader.
      */
-    options?: ReactRefreshLoaderOptions;
+    options?: ReactRefreshLoaderOptions | undefined;
 };
 /**
  * @param {any} moduleData

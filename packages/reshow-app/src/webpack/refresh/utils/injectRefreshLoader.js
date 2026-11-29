@@ -43,6 +43,11 @@ const reactRefreshPath = path.dirname(myrequire.resolve("react-refresh"));
 const refreshUtilsPath = path.join(rootDir, "../runtime/RefreshUtils");
 
 /**
+ * @param {{ loader: string }} loaderData
+ */
+const isResolvedLoader = ({ loader }) => loader === resolvedLoader;
+
+/**
  * @param {any} moduleData
  * @param {InjectLoaderOptions} injectOptions
  */
@@ -65,7 +70,7 @@ const injectRefreshLoader = (moduleData, injectOptions) => {
   }
 
   // Check to prevent double injection
-  if (moduleData.loaders.find(({ loader }) => loader === resolvedLoader)) {
+  if (moduleData.loaders.find(isResolvedLoader)) {
     return moduleData;
   }
 

@@ -12,6 +12,7 @@
  * @param {GetOutputProps} props
  */
 const getOutput = ({ path, confs, server }) => {
+  /** @type {Record<string, string>} */
   const output = {
     filename:
       confs.bustMode === "name"

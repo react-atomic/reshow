@@ -34,9 +34,7 @@
     "./resolveExt": "./src/resolveExt.js"
   },
   "scripts": {
-    "mochaFor": "mocha -r jsdom-global/register",
-    "mocha": "npm run mochaFor -- 'src/**/__tests__/*.js'",
-    "test": "npm run mocha",
+    "test": "bun test --pass-with-no-tests $(find ./src -path '*/__tests__/*.js' -type f)",
     "prepublishOnly": "echo 'build'"
   },
   "files": [

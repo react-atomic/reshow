@@ -21,9 +21,7 @@
   },
   "scripts": {
     "syncpkg": "cp ./yarn.lock ../yarn.build.lock && cp ./package.json ../package.build.json",
-    "mochaFor": "mocha -r global-jsdom/register",
-    "mocha": "npm run mochaFor -- 'es/**/__tests__/*.mjs'",
-    "test": "npm run mocha",
+    "test": "bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f)",
     "prepublishOnly": "npm run test"
   },
   "exports": {

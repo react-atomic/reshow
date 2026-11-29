@@ -5,6 +5,6 @@ declare class NginxPushPlugin {
     assetsStore: any;
     apply(compiler: any): void;
     resetFilename(): void;
-    emitStats(compilation: any, callback: any): Promise<any>;
+    emitStats(compilation: any, callback: any): Promise<undefined>;
     getNginxConf(assets: any): string;
 }

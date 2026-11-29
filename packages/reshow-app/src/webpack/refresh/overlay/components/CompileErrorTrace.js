@@ -1,11 +1,9 @@
 import ansiHTML from "ansi-html-community";
-import { Html5Entities } from "html-entities";
+import { encode } from "html-entities";
 import theme from "../theme";
 import formatFilename from "../utils/formatFilename";
 
 ansiHTML.setColors(theme);
-
-const entities = new Html5Entities();
 
 /**
  * @typedef {Object} CompileErrorTraceProps
@@ -29,7 +27,9 @@ function CompileErrorTrace(document, root, props) {
   errorParts.unshift(errorMessage);
 
   const stackContainer = document.createElement("pre");
-  stackContainer.innerHTML = ansiHTML(entities.encode(errorParts.join("\n")));
+  stackContainer.innerHTML = ansiHTML(
+    encode(errorParts.join("\n"), { level: "html5", mode: "nonAscii" })
+  );
   stackContainer.style.fontFamily = [
     '"Operator Mono SSm"',
     '"Operator Mono"',

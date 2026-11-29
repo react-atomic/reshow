@@ -15,4 +15,6 @@ export type GetEntryProps = {
 /**
  * @param {GetEntryProps} props
  */
-declare function getEntry({ main, root, server }: GetEntryProps): {};
+declare function getEntry({ main, root, server }: GetEntryProps): {
+    [x: string]: string;
+};

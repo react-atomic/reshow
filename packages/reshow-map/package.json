@@ -42,10 +42,8 @@
     "build:es": "BABEL_ENV=es babel src -d build/es/src --out-file-extension .mjs --root-mode upward",
     "build:type": "npx -p typescript tsc src/*.js src/**/*.js --lib esnext --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
-    "mochaFor": "STRICT_MODE=on mocha -r global-jsdom/register",
-    "mocha": "npm run mochaFor -- 'build/{cjs,es}/**/__tests__/*.{js,mjs}'",
-    "test:report": "npm run build && npm run mochaFor -- --reporter mocha-junit-reporter --reporter-options mochaFile=./test_output/mocha.xml 'build/{cjs,es}/**/__tests__/*.{js,mjs}'",
-    "test": "npm run build && npm run mocha",
+    "test:report": "STRICT_MODE=on bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f) --reporter=junit --reporter-outfile=./test_output/test.xml",
+    "test": "STRICT_MODE=on bun test --preload ../reshow-unit-dom/src/setup-dom.js $(find ./src -path '*/__tests__/*.js' -type f)",
     "prepublishOnly": "npm run test"
   },
   "types": "./types/index.d.ts",

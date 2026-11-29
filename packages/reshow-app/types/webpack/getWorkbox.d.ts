@@ -9,4 +9,5 @@ declare function getWorkbox({ swDest, swDebug, additionalManifestEntries }: {
     swDest: any;
     swDebug: any;
     additionalManifestEntries: any;
-}): any;
+}): GenerateSW;
+import { GenerateSW } from "workbox-webpack-plugin";

@@ -16,6 +16,7 @@ const isExists = (/**@type string*/ f) => fs.existsSync(f);
  */
 const getEntry = ({ main, root, server }) => {
   if (!main) {
+    /** @type {Record<string, string>} */
     const entry = {};
     if (server) {
       const defEntry = `${root}/build/es/src/server`;

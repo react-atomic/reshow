@@ -2,4 +2,5 @@ export default getHTML;
 declare function getHTML({ indexTpl, indexHtml }: {
     indexTpl: any;
     indexHtml: any;
-}): any;
+}): HtmlWebpackPlugin;
+import HtmlWebpackPlugin from "html-webpack-plugin";

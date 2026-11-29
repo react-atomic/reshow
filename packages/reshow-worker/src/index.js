@@ -4,16 +4,7 @@ import { win as getWin } from "win-doc";
 import windowOnLoad from "window-onload";
 import { KEYS } from "reshow-constant";
 
-const importWorker = (win, serviceWorkerURL) => {
-  import("worker-loader!organism-react-ajax/build/es/src/worker").then(
-    (workerObject) => {
-      workerObject = getDefault(workerObject);
-      if (workerObject) {
-        const objWorker = new workerObject();
-        initAjaxWorkerEvent(objWorker);
-      }
-    },
-  );
+const unregisterServiceWorker = (win, serviceWorkerURL) => {
   const navigator = win.navigator;
   if ("serviceWorker" in navigator) {
     if (process.env.ENABLE_SW) {
@@ -36,6 +27,19 @@ const importWorker = (win, serviceWorkerURL) => {
   }
 };
 
+const importWorker = (win, serviceWorkerURL) => {
+  import("worker-loader!organism-react-ajax/build/es/src/worker").then(
+    (workerObject) => {
+      workerObject = getDefault(workerObject);
+      if (workerObject) {
+        const objWorker = new workerObject();
+        initAjaxWorkerEvent(objWorker);
+      }
+    },
+  );
+  unregisterServiceWorker(win, serviceWorkerURL);
+};
+
 const initWorker = ({
   win = getWin(),
   cb = importWorker,
@@ -46,4 +50,5 @@ const initWorker = ({
   }
 };
 
+export { unregisterServiceWorker };
 export default initWorker;

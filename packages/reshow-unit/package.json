@@ -49,7 +49,7 @@
     "build:es": "BABEL_ENV=es babel src -d build/es --out-file-extension .mjs --root-mode upward",
     "build:type": "npx -p typescript tsc src/*.js --jsx react-jsx --target es6 --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
-    "test": "npm run build && STRICT_MODE=on bun test --bail",
+    "test": "npm run build && STRICT_MODE=1 bun test --bail",
     "prepublishOnly": "npm run test"
   },
   "types": "./types/index.d.ts",

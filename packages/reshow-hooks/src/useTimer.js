@@ -15,7 +15,7 @@ import callfunc from "call-func";
  * @returns {[RunType, function]}
  */
 const useTimer = (interval) => {
-  const timer = useRef();
+  const timer = useRef(T_UNDEFINED);
   const act = useMemo(
     () =>
       interval

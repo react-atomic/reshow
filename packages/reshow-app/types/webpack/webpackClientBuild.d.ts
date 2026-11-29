@@ -3,18 +3,11 @@ export function webpackClientBuild(root: string, main: {
 }, lazyConfs?: any | undefined): {
     mode: string;
     devtool: string | boolean;
-    entry: {};
-    output: {
-        filename: string;
-        path: string;
-        publicPath: any;
+    entry: {
+        [x: string]: string;
     };
-    optimization: {
-        chunkIds: string;
-        moduleIds: string;
-        usedExports: string;
-        removeAvailableModules: boolean;
-    };
+    output: Record<string, string>;
+    optimization: Record<string, any>;
     plugins: any[];
     module: {
         rules: {
@@ -45,7 +38,7 @@ export function webpackClientBuild(root: string, main: {
         modules: string[];
     };
     externals: any;
-    devServer: any;
+    devServer: undefined;
     cache: {
         type: string;
         allowCollectingMemory: boolean;
@@ -53,18 +46,11 @@ export function webpackClientBuild(root: string, main: {
 } | {
     mode: string;
     devtool: string | boolean;
-    entry: {};
-    output: {
-        filename: string;
-        path: string;
-        publicPath: any;
+    entry: {
+        [x: string]: string;
     };
-    optimization: {
-        chunkIds: string;
-        moduleIds: string;
-        usedExports: string;
-        removeAvailableModules: boolean;
-    };
+    output: Record<string, string>;
+    optimization: Record<string, any>;
     plugins: any[];
     module: {
         rules: {
@@ -95,6 +81,6 @@ export function webpackClientBuild(root: string, main: {
         modules: string[];
     };
     externals: any;
-    devServer: any;
+    devServer: undefined;
     cache?: undefined;
 };

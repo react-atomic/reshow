@@ -9,9 +9,4 @@ declare function getOptimization({ mode, server, confs }: {
     mode: string;
     server?: boolean | undefined;
     confs: any;
-}): {
-    chunkIds: string;
-    moduleIds: string;
-    usedExports: string;
-    removeAvailableModules: boolean;
-};
+}): Record<string, any>;
