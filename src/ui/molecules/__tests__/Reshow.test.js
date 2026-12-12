@@ -18,8 +18,6 @@ describe("Test Reshow Component", () => {
     const wrapper = render(
       <Reshow themes={{ hello: <div>Hello World!</div> }} themePath="hello" />,
     );
-    await waitFor(() =>
-      expect(wrapper.html()).toBe("<div>Hello World!</div>"),
-    );
+    await waitFor(() => expect(wrapper.html()).toBe("<div>Hello World!</div>"));
   });
 });

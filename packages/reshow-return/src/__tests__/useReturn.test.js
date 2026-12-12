@@ -24,7 +24,7 @@ describe("Test useReturn", () => {
   it("test default immutable", () => {
     const [store] = createReducer(
       (_state, action) => action,
-      fromJS({ m: {} })
+      fromJS({ m: {} }),
     );
     const Dom = () => {
       const state = useReturn(["m"], store);
@@ -37,7 +37,7 @@ describe("Test useReturn", () => {
   it("test default is not immutable", () => {
     const [store] = createReducer(
       (_state, action) => action,
-      fromJS({ m: {} })
+      fromJS({ m: {} }),
     );
     const Dom = () => {
       const state = useReturn(["m"], store, { immutable: false });

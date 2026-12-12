@@ -4,8 +4,12 @@ import { PureComponent } from "react";
 import { render, getRoleHtml, jsdom, cleanIt } from "../index";
 
 describe("Test Render", () => {
-  beforeEach(() => { jsdom(); });
-  afterEach(() => { cleanIt(); });
+  beforeEach(() => {
+    jsdom();
+  });
+  afterEach(() => {
+    cleanIt();
+  });
   it("basic test", () => {
     const Foo = (props) => <div>bar</div>;
     const wrap = render(<Foo />);

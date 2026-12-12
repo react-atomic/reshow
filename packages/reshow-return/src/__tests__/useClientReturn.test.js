@@ -8,7 +8,6 @@ import * as React from "react";
 import useClientReturn from "../useClientReturn";
 
 describe("Test useClientReturn", () => {
-
   it("basic test", () => {
     const [store] = createReducer((_state, action) => action, {
       foo: "bar",
@@ -20,6 +19,4 @@ describe("Test useClientReturn", () => {
     const wrap = render(<Dom />);
     expect(wrap.html()).toBe("bar");
   });
-
-
 });

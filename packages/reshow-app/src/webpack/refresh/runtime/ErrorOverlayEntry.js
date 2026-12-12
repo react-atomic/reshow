@@ -1,5 +1,5 @@
 // TODO: Implement handling of this
-// eslint-disable-next-line no-unused-vars
+
 /* global __resourceQuery */
 
 import formatWebpackMessages from "./formatWebpackMessages";

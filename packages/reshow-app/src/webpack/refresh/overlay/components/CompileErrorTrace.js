@@ -28,7 +28,7 @@ function CompileErrorTrace(document, root, props) {
 
   const stackContainer = document.createElement("pre");
   stackContainer.innerHTML = ansiHTML(
-    encode(errorParts.join("\n"), { level: "html5", mode: "nonAscii" })
+    encode(errorParts.join("\n"), { level: "html5", mode: "nonAscii" }),
   );
   stackContainer.style.fontFamily = [
     '"Operator Mono SSm"',

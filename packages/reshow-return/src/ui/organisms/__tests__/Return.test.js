@@ -4,13 +4,7 @@ import { afterEach, describe, expect, it, mock } from "bun:test";
 import * as React from "react";
 const { PureComponent, useState } = React;
 import { ImmutableStore, mergeMap, fromJS } from "reshow-flux";
-import {
-  act,
-  waitFor,
-  render,
-  getRoleHtml,
-  cleanIt,
-} from "reshow-unit";
+import { act, waitFor, render, getRoleHtml, cleanIt } from "reshow-unit";
 
 import Return from "../Return";
 import MemoReturn from "../MemoReturn";

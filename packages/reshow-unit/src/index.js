@@ -90,8 +90,14 @@ const act = async (cb = () => {}, milliseconds, debug = false) => {
   /** @type {number | undefined} */
   let msValue;
   if (rawMs && typeof rawMs === "object") {
-    const opts = /** @type {{milliseconds?: number, ms?: number, debug?: boolean}} */ (rawMs);
-    if (Object.prototype.hasOwnProperty.call(opts, "milliseconds") || Object.prototype.hasOwnProperty.call(opts, "ms")) {
+    const opts =
+      /** @type {{milliseconds?: number, ms?: number, debug?: boolean}} */ (
+        rawMs
+      );
+    if (
+      Object.prototype.hasOwnProperty.call(opts, "milliseconds") ||
+      Object.prototype.hasOwnProperty.call(opts, "ms")
+    ) {
       msExplicit = true;
       msValue = opts.milliseconds ?? opts.ms;
     }
@@ -111,7 +117,7 @@ const act = async (cb = () => {}, milliseconds, debug = false) => {
     const isThenable =
       !!result &&
       (typeof result === "object" || typeof result === "function") &&
-      typeof /** @type {{then?: () => void}} */ (result).then === "function";
+      typeof (/** @type {{then?: () => void}} */ (result).then) === "function";
     let ms;
     if (msExplicit) {
       // Explicit ms is a min-wait measured from act() start (before cb runs);

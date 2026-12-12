@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "bun:test";
 
 import { act, render, getRoleHtml, cleanIt, waitFor } from "reshow-unit";
 
-import {  PopupPool } from "organism-react-popup";
+import { PopupPool } from "organism-react-popup";
 
 import ReshowMessage from "../ReshowMessage";
 import { dispatch } from "../../../index";

@@ -27,9 +27,9 @@ describe("Test SimpleMap", () => {
 
   it("test set with map", () => {
     const oMap = new SimpleMap({ foo: { aaa: "bbb" } });
-    expect(oMap.set("foo", new SimpleMap({ eee: "fff" })).toJS()).toEqual(
-      { foo: { eee: "fff" } },
-    );
+    expect(oMap.set("foo", new SimpleMap({ eee: "fff" })).toJS()).toEqual({
+      foo: { eee: "fff" },
+    });
   });
 
   it("test delete", () => {

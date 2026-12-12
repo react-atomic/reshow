@@ -29,9 +29,7 @@ describe("Test usePartialRender", () => {
     const wrap = render(<Comp />);
     await act(() => {});
     await waitFor(() => {
-      expect(wrap.html()).toBe(
-        "<div><span>aaa</span><span>bbb</span></div>",
-      );
+      expect(wrap.html()).toBe("<div><span>aaa</span><span>bbb</span></div>");
       // because STRICT_MODE will call two times, else actually 1.
       expect(spy.mock.calls.length).toBe(2);
     });

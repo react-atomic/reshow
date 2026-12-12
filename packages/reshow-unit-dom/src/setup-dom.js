@@ -90,7 +90,10 @@ export const jsdom = (html = null, options = {}) => {
   for (const key of Object.keys(propertyDescriptors)) {
     if (!IGNORE_LIST.includes(key)) {
       const windowPropertyDescriptor = propertyDescriptors[key];
-      const globalPropertyDescriptor = Object.getOwnPropertyDescriptor(globalThis, key);
+      const globalPropertyDescriptor = Object.getOwnPropertyDescriptor(
+        globalThis,
+        key,
+      );
       if (
         globalPropertyDescriptor?.value === undefined ||
         globalPropertyDescriptor?.value !== windowPropertyDescriptor.value

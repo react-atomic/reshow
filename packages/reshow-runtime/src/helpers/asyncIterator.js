@@ -11,13 +11,12 @@ export default function _asyncIterator(iterable) {
     UNDEFINED != typeIs(Symbol) &&
     ((async = Symbol.asyncIterator), (sync = Symbol.iterator));
     retry--;
-
   ) {
     if (async && null != (method = iterable[async]))
       return method.call(iterable);
     if (sync && null != (method = iterable[sync]))
       return new AsyncFromSyncIterator(method.call(iterable));
-    (async = "@@asyncIterator"), (sync = "@@iterator");
+    ((async = "@@asyncIterator"), (sync = "@@iterator"));
   }
 
   throw new TypeError("Object is not async iterable");
@@ -38,7 +37,7 @@ function AsyncFromSyncIterator(s) {
 
   return (
     (AsyncFromSyncIterator = function AsyncFromSyncIterator(s) {
-      (this.s = s), (this.n = s.next);
+      ((this.s = s), (this.n = s.next));
     }),
     (AsyncFromSyncIterator.prototype = {
       s: null,

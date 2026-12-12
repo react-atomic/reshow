@@ -114,7 +114,7 @@ describe("Test Section", () => {
   it("Section is not existed with immutable", async () => {
     render(<FakeComponent name="xxx" immutable />);
     await act(() => dispatch({ section: null }), 5);
-    await act(()=>{});
+    await act(() => {});
     await waitFor(() => {
       expect("undefined" === typeof uFake.el).toBe(true);
     });
@@ -181,9 +181,7 @@ describe("Test Section", () => {
         }),
       5,
     );
-    await waitFor(() =>
-      expect(uFake.el.getAttribute("name")).toBe("test2"),
-    );
+    await waitFor(() => expect(uFake.el.getAttribute("name")).toBe("test2"));
   });
 
   it("not pass name if one of child already have name", async () => {

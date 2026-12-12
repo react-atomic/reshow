@@ -5,7 +5,6 @@
  * @babel/helpers and run 'yarn gulp generate-runtime-helpers'.
  */
 
-/* eslint-disable */
 export default function _regeneratorRuntime() {
   var exports = {};
   var Op = Object.prototype;

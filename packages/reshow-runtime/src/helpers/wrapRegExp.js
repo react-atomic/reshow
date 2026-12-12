@@ -22,7 +22,7 @@ export default function _wrapRegExp() {
     var g = _groups.get(re);
 
     return Object.keys(g).reduce(function (groups, name) {
-      return (groups[name] = result[g[name]]), groups;
+      return ((groups[name] = result[g[name]]), groups);
     }, Object.create(null));
   }
 
@@ -31,7 +31,7 @@ export default function _wrapRegExp() {
     (BabelRegExp.prototype.exec = function (str) {
       var result = _super.exec.call(this, str);
 
-      return result && (result.groups = buildGroups(result, this)), result;
+      return (result && (result.groups = buildGroups(result, this)), result);
     }),
     (BabelRegExp.prototype[Symbol.replace] = function (str, substitution) {
       if ("string" == typeof substitution) {

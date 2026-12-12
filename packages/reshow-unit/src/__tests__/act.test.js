@@ -4,8 +4,12 @@ import { useState } from "react";
 import { render, screen, act, jsdom, cleanIt } from "../index";
 
 describe("Test Act", () => {
-  beforeEach(() => { jsdom(); });
-  afterEach(() => { cleanIt(); });
+  beforeEach(() => {
+    jsdom();
+  });
+  afterEach(() => {
+    cleanIt();
+  });
   it("basic test", async () => {
     let change;
     const Foo = (props) => {
@@ -14,9 +18,7 @@ describe("Test Act", () => {
       return <div role="dom">{state}</div>;
     };
     render(<Foo />);
-    expect(screen().getByRole("dom").outerHTML).toBe(
-      `<div role="dom"></div>`,
-    );
+    expect(screen().getByRole("dom").outerHTML).toBe(`<div role="dom"></div>`);
     setTimeout(() => console.log(1), 1);
     setTimeout(() => console.log(2), 5);
     setTimeout(() => console.log(3), 9);
@@ -33,9 +35,12 @@ describe("Test Act", () => {
       return <div role="dom">{state}</div>;
     };
     render(<Foo />);
-    await act(async () => {
-      change("foo");
-    }, { ms: 0 });
+    await act(
+      async () => {
+        change("foo");
+      },
+      { ms: 0 },
+    );
     expect(screen().getByRole("dom").outerHTML).toBe(
       `<div role="dom">foo</div>`,
     );

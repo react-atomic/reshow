@@ -35,4 +35,3 @@ describe("Test hideConsoleError", () => {
     expect(called).toBe(true);
   });
 });
-

@@ -136,7 +136,7 @@ const calculateState = (prevState, calculateOptions) => {
       (key) => {
         const data = getStateValue(key);
         results[toNewKey(key)] = handleRestoreJS(data);
-      }
+      },
     );
     return results;
   };

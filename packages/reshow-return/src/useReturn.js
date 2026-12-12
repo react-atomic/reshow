@@ -35,7 +35,7 @@ import connectOptions from "./connectOptions";
 const useReturn = (
   initStates,
   store,
-  { pathStates, renewProps, shouldComponentUpdate, immutable = true } = {}
+  { pathStates, renewProps, shouldComponentUpdate, immutable = true } = {},
 ) => {
   /**
    * @type {calculateOptions<any, any>&UseReturnPayLoad}

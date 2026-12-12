@@ -34,7 +34,7 @@ describe("Test calculateState", () => {
         pathStates: { bar: ["foo", "bar"] },
         immutable: true,
         store: pageStore,
-      }
+      },
     );
     expect(actual.bar instanceof Map).toBe(true);
   });
@@ -46,7 +46,7 @@ describe("Test calculateState", () => {
         pathStates: { bar: ["foo", "bar"] },
         immutable: true,
         store: pageStore,
-      }
+      },
     );
     expect(toJS(acture.bar)).toEqual({ foo1: "bar1" });
     expect(acture.foo).toBeUndefined();
@@ -59,11 +59,10 @@ describe("Test calculateState", () => {
         initStates: ["foo"],
         pathStates: { bar: ["foo", "bar"] },
         store: pageStore,
-      }
+      },
     );
     expect(acture.bar).toEqual({ foo1: "bar1" });
   });
-
 
   it("path key same with data key", () => {
     const acture = calculateState(
@@ -72,9 +71,8 @@ describe("Test calculateState", () => {
         pathStates: { foo: ["foo", "bar"] },
         immutable: true,
         store: pageStore,
-      }
+      },
     );
     expect(toJS(acture.foo)).toEqual({ foo1: "bar1" });
   });
-
 });
