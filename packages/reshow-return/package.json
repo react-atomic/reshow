@@ -34,7 +34,7 @@
     "@babel/core": "^8.0.9",
     "react": "18.x",
     "react-dom": "18.x",
-    "reshow-unit": "*"
+    "reshow-unit": "^0.19.8"
   },
   "exports": {
     "types": "./types/index.d.ts",

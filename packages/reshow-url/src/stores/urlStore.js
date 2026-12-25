@@ -21,6 +21,18 @@ const updateUrl = (url) =>
 
 const urlChange = "urlChange";
 
+const LOCATION_KEYS = [
+  "href",
+  "origin",
+  "protocol",
+  "host",
+  "hostname",
+  "port",
+  "pathname",
+  "search",
+  "hash",
+];
+
 export class MyURL {
   /** @type {Record<string, any>} */
   loc = {};
@@ -29,7 +41,12 @@ export class MyURL {
    */
   constructor(loc) {
     if (loc) {
-      this.loc = { ...loc };
+      // Copy by name: `{ ...loc }` only copies own properties, and some DOM
+      // implementations (e.g. happy-dom) define Location fields as prototype
+      // getters, which would yield an empty object.
+      LOCATION_KEYS.forEach((key) => {
+        this.loc[key] = /** @type {any} */ (loc)[key];
+      });
     }
   }
 

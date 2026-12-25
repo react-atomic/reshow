@@ -30,7 +30,7 @@
     "@types/react-dom": "^18",
     "react": "18.x",
     "react-dom": "18.x",
-    "reshow-unit": "^0.17.x"
+    "reshow-unit": "^0.19.8"
   },
   "exports": {
     "types": "./types/index.d.ts",

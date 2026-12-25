@@ -1,3 +1,8 @@
+export type ActOptions = {
+    milliseconds?: number;
+    ms?: number;
+    debug?: boolean;
+};
 export type RenderResult = {
     html: Function;
     instance: Function;
@@ -8,22 +13,26 @@ export type CustomRenderOptions = import("@testing-library/react").RenderOptions
 import { waitFor } from "@testing-library/dom";
 import { waitForElementToBeRemoved } from "@testing-library/dom";
 /**
+ * @typedef {{milliseconds?: number, ms?: number, debug?: boolean}} ActOptions
+ */
+/**
  * Wrap state updates in `act(...)` so React flushes them before assertions.
  *
- * Supports sync and async callbacks, optional delay to let timers/microtasks
- * settle, and the no-argument form (`act()`). The callback may also be passed
- * as the only argument; `milliseconds`/`debug` may be given positionally or
- * via an options object as the second argument.
+ * - `act()` / `act(cb)`: sync cb waits 1ms; async cb only awaits its promise.
+ * - `act(cb, ms)` or `act(cb, { ms })`: wait at least `ms` in total, measured
+ *   from the start of act(). A callback slower than `ms` does not wait again.
+ * - `debug` (positional or in options) logs the elapsed time once act ends.
+ * - Under fake timers no real wait happens (see `waitMs`).
  *
- * @param {() => (void | PromiseLike<void>)} [cb]
- * @param {number | {milliseconds?: number, ms?: number, debug?: boolean}} [milliseconds]
+ * Resolves with the callback's (awaited) return value, like React's `act`.
+ *
+ * @template T
+ * @param {() => (T | PromiseLike<T>)} [cb]
+ * @param {number | ActOptions} [milliseconds]
  * @param {boolean} [debug]
+ * @returns {Promise<T>}
  */
-export function act(cb?: () => (void | PromiseLike<void>), milliseconds?: number | {
-    milliseconds?: number;
-    ms?: number;
-    debug?: boolean;
-}, debug?: boolean): Promise<void>;
+export function act<T>(cb?: () => (T | PromiseLike<T>), milliseconds?: number | ActOptions, debug?: boolean): Promise<T>;
 /**
  * @typedef {Object} RenderResult
  * @property {function} html

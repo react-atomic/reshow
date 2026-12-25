@@ -26,7 +26,7 @@ describe("Test ClientRoute", () => {
     expect(actual).toContain("div");
   });
 
-  it("test should reset default theme to store", () => {
+  it("test should reset default theme to store", async () => {
     const vDom = (
       <ClientRoute
         defaultThemePath="bar"
@@ -35,7 +35,7 @@ describe("Test ClientRoute", () => {
     );
     const wrap = render(vDom);
     const actual = wrap.html();
-    act();
+    await act();
     expect(actual).toContain("span");
   });
 });

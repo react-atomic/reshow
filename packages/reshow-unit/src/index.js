@@ -67,90 +67,100 @@ const cleanIt = (props) => {
 };
 
 /**
+ * Detect fake timers (jest modern/legacy, sinon, bun:test `jest.useFakeTimers`).
+ * Same heuristic as @testing-library/dom `jestFakeTimersAreEnabled`.
+ *
+ * @returns {boolean}
+ */
+const fakeTimersAreEnabled = () => {
+  const st = /** @type {any} */ (setTimeout);
+  return (
+    st?._isMockFunction === true ||
+    Object.prototype.hasOwnProperty.call(st, "clock")
+  );
+};
+
+/**
+ * Wait `delay` ms. Under fake timers a real wait would hang, so skip it and
+ * leave the clock to the test (e.g. `jest.advanceTimersByTime`).
+ *
+ * @param {number} delay
+ */
+const waitMs = async (delay) => {
+  if (fakeTimersAreEnabled()) {
+    return;
+  }
+  await sleep(null, delay);
+};
+
+/**
+ * @typedef {{milliseconds?: number, ms?: number, debug?: boolean}} ActOptions
+ */
+
+/**
  * Wrap state updates in `act(...)` so React flushes them before assertions.
  *
- * Supports sync and async callbacks, optional delay to let timers/microtasks
- * settle, and the no-argument form (`act()`). The callback may also be passed
- * as the only argument; `milliseconds`/`debug` may be given positionally or
- * via an options object as the second argument.
+ * - `act()` / `act(cb)`: sync cb waits 1ms; async cb only awaits its promise.
+ * - `act(cb, ms)` or `act(cb, { ms })`: wait at least `ms` in total, measured
+ *   from the start of act(). A callback slower than `ms` does not wait again.
+ * - `debug` (positional or in options) logs the elapsed time once act ends.
+ * - Under fake timers no real wait happens (see `waitMs`).
  *
- * @param {() => (void | PromiseLike<void>)} [cb]
- * @param {number | {milliseconds?: number, ms?: number, debug?: boolean}} [milliseconds]
+ * Resolves with the callback's (awaited) return value, like React's `act`.
+ *
+ * @template T
+ * @param {() => (T | PromiseLike<T>)} [cb]
+ * @param {number | ActOptions} [milliseconds]
  * @param {boolean} [debug]
+ * @returns {Promise<T>}
  */
-const act = async (cb = () => {}, milliseconds, debug = false) => {
-  const msExplicitArg = milliseconds !== undefined;
-  const rawMs = milliseconds;
-
-  // milliseconds is "explicit" when the caller passed something for it
-  // (detected via the undefined check below, not arguments.length): a
-  // positional number or an options object carrying ms/milliseconds, as
-  // opposed to relying on the default.
-  let msExplicit = msExplicitArg;
-  /** @type {number | undefined} */
+const act = async (cb, milliseconds, debug = false) => {
+  /** @type {number | undefined} undefined means "use the default" */
   let msValue;
-  if (rawMs && typeof rawMs === "object") {
-    const opts =
-      /** @type {{milliseconds?: number, ms?: number, debug?: boolean}} */ (
-        rawMs
-      );
-    if (
-      Object.prototype.hasOwnProperty.call(opts, "milliseconds") ||
-      Object.prototype.hasOwnProperty.call(opts, "ms")
-    ) {
-      msExplicit = true;
-      msValue = opts.milliseconds ?? opts.ms;
+  if (milliseconds && typeof milliseconds === "object") {
+    msValue = milliseconds.milliseconds ?? milliseconds.ms;
+    if (typeof milliseconds.debug === "boolean") {
+      debug = milliseconds.debug;
     }
-    debug = typeof opts.debug === "boolean" ? opts.debug : debug;
-  } else if (msExplicitArg) {
-    msExplicit = true;
-    msValue = typeof rawMs === "number" ? rawMs : undefined;
+  } else if (typeof milliseconds === "number") {
+    msValue = milliseconds;
   }
 
-  if (typeof cb !== "function") {
-    cb = () => {};
-  }
+  const run =
+    typeof cb === "function" ? cb : () => /** @type {T} */ (undefined);
 
   const start = getTimestamp();
+  /** @type {T} */
+  let value = /** @type {T} */ (undefined);
   await rtlAct(async () => {
-    const result = /** @type {() => (void | PromiseLike<void>)} */ (cb)();
+    const result = run();
     const isThenable =
       !!result &&
       (typeof result === "object" || typeof result === "function") &&
-      typeof (/** @type {{then?: () => void}} */ (result).then) === "function";
-    let ms;
-    if (msExplicit) {
-      // Explicit ms is a min-wait measured from act() start (before cb runs);
-      // it does not extend past the callback's promise.
-      ms =
-        typeof msValue === "number" && Number.isFinite(msValue) ? msValue : 1;
-    } else {
-      // Defaults: async callback flushes microtasks only (0); sync callback
-      // keeps the fixed-milliseconds wait (1).
-      ms = isThenable ? 0 : 1;
+      typeof (/** @type {any} */ (result).then) === "function";
+
+    // A non-finite explicit ms (NaN, Infinity) falls back to 1.
+    const ms =
+      msValue === undefined
+        ? isThenable
+          ? 0
+          : 1
+        : Number.isFinite(msValue)
+          ? msValue
+          : 1;
+
+    value = await result;
+
+    const remaining = ms - (getTimestamp() - start);
+    if (remaining > 0) {
+      await waitMs(remaining);
     }
-    if (isThenable) {
-      // React act semantics: fully await the callback's promise.
-      await /** @type {PromiseLike<void>} */ (result);
-    }
-    if (ms > 0) {
-      // Sleep only the remaining wall-clock time since act() started, so a
-      // callback that already took longer than ms does not wait twice.
-      const remaining = ms - (getTimestamp() - start);
-      if (remaining > 0) {
-        await sleep(() => {
-          if (debug) {
-            const now = getTimestamp();
-            console.log({ during: now - start, debug, start, now });
-          }
-        }, remaining);
-      }
-    } else {
-      await Promise.resolve();
-    }
-    // Let any remaining microtasks (state updates) flush before act resolves.
-    await Promise.resolve();
   });
+  if (debug) {
+    const now = getTimestamp();
+    console.log({ during: now - start, debug, start, now });
+  }
+  return value;
 };
 
 /**
