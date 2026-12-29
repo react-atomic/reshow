@@ -13,17 +13,28 @@ import { doc } from "win-doc";
 import { getTimestamp } from "get-random-id";
 import { getDefault } from "get-object-value";
 
-import { waitFor, waitForElementToBeRemoved } from "@testing-library/dom";
 import {
-  render as rtlRender,
-  cleanup,
+  waitFor,
+  waitForElementToBeRemoved,
   getQueriesForElement,
   queries,
-} from "@testing-library/react";
+} from "@testing-library/dom";
 
 import userEvent from "@testing-library/user-event";
 import build from "reshow-build";
 import { StrictMode, act as rtlAct } from "react";
+
+/**
+ * WORKAROUND: react-dom checks for a DOM once, as it loads. Bun runs a
+ * statically imported CommonJS module (react-dom, via @testing-library/react)
+ * before the ESM reshow-unit-dom import above creates the DOM, so load it here.
+ * Proper fix: create the DOM in a Bun test `preload`, then import statically.
+ */
+const {
+  render: rtlRender,
+  cleanup,
+  fireEvent,
+} = await import("@testing-library/react");
 
 const envStrictMode = /** @type {string} */ (
   /** @type {any} */ (globalThis).process?.env?.STRICT_MODE
@@ -241,6 +252,7 @@ export {
   getRoleHtml,
   cleanIt,
   clearRendererStamp,
+  fireEvent,
   jsdom,
   hideConsoleError,
   hideConsoleWarn,

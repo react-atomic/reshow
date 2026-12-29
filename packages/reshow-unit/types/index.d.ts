@@ -177,9 +177,10 @@ export function cleanIt(props?: {
  * @param {...React.Context<any>} contexts
  */
 export function clearRendererStamp(...contexts: React.Context<any>[]): void;
+export const fireEvent: import("@testing-library/dom").FireFunction & import("@testing-library/dom").FireObject;
 import { jsdom } from "reshow-unit-dom";
 import { hideConsoleError } from "reshow-unit-dom";
 import { hideConsoleWarn } from "reshow-unit-dom";
 import * as React from "react";
-import { queries } from "@testing-library/react";
+import { queries } from "@testing-library/dom";
 export { waitFor, waitForElementToBeRemoved, sleep, jsdom, hideConsoleError, hideConsoleWarn };

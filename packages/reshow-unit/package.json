@@ -1,5 +1,5 @@
 {
-  "version": "0.19.10",
+  "version": "0.19.11",
   "name": "reshow-unit",
   "repository": {
     "type": "git",
@@ -43,9 +43,9 @@
   "scripts": {
     "format": "prettier-eslint --write '**/src/**/*.js' '**/ui/**/*.jsx'",
     "clean": "find ./build ./types -name '*.*' | xargs rm -rf",
-    "build:cjs": "BABEL_ENV=cjs babel src -d build/cjs --ignore /**/__tests__ --root-mode upward",
-    "build:es": "BABEL_ENV=es babel src -d build/es --out-file-extension .mjs --root-mode upward",
-    "build:type": "npx -p typescript tsc src/*.js --jsx react-jsx --target es6 --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types",
+    "build:cjs": "BABEL_ENV=cjs babel src -d build/cjs --ignore /**/__tests__ --root-mode upward --plugins ./tools/babel-plugin-top-level-await-import.cjs",
+    "build:es": "BABEL_ENV=es babel src -d build/es --ignore /**/__tests__ --out-file-extension .mjs --root-mode upward",
+    "build:type": "npx -p typescript tsc src/*.js --jsx react-jsx --target es2022 --module es2022 --declaration --allowJs --emitDeclarationOnly --skipLibCheck --declarationDir types",
     "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:type",
     "test": "npm run build && STRICT_MODE=1 bun test --bail",
     "prepublishOnly": "npm run test"
