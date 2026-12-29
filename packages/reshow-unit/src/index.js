@@ -207,6 +207,21 @@ const render = (OrigDom, options = {}) => {
   return result;
 };
 
+/**
+ * react-dom/server marks each context whose provider it renders and, unlike
+ * react-dom/client, never clears the mark. Bun runs every test file in one
+ * process, so a later client render of that provider logs "Detected multiple
+ * renderers concurrently rendering the same context provider". Call this
+ * between the server render and the client render.
+ *
+ * @param {...React.Context<any>} contexts
+ */
+const clearRendererStamp = (...contexts) => {
+  contexts.forEach((context) => {
+    /** @type {any} */ (context)._currentRenderer = null;
+  });
+};
+
 // https://testing-library.com/docs/user-event/intro
 /**
  * @param {ConstructorParameters<any>} p
@@ -225,6 +240,7 @@ export {
   sleep,
   getRoleHtml,
   cleanIt,
+  clearRendererStamp,
   jsdom,
   hideConsoleError,
   hideConsoleWarn,
